@@ -1152,8 +1152,9 @@ router.post('/so-rdn-portfolio', function (req, res) {
     if (soRDNPortfolio) {
 
         if (soRDNPortfolio == "Yes" && soCPMSID) {
+            
             res.redirect('so-rdn-portfolio-confirm');
-        
+
         } else if (soRDNPortfolio == "No" || soRDNPortfolio == "Not yet, but will be") {
 
             res.redirect('so-nihr-funding');
