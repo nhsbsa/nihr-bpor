@@ -14,9 +14,15 @@
 {%- from '_components/session-timeout-warning/macro.njk' import sessionTimeoutWarning %}
 
 
+<!-- Apply custom NIHR branding -->
+
+{% set htmlAttributes = { "class": "brand-nihr" } %}
+{% set bodyClasses = "brand-nihr" %}
+
 {% block head %}
   <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
   <link href="/assets/sass/main.css" rel="stylesheet">
+  <link href="https://researcher.recruitregistryvolunteers.nihr.ac.uk/common-brand/nihr-brand.css" rel="stylesheet">
 {% endblock %}
 
 <!-- Edit the header -->
