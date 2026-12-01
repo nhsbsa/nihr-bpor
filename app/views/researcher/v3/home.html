@@ -66,41 +66,202 @@
     </div>
     <div class="nhsuk-grid-column-three-quarters">
 
-<h1>Recruit registry volunteers</h1>
+	<h1>My studies</h1>
 
-      <ul class="nhsuk-grid-row nhsuk-card-group">
-        <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-          {{ card({
-            primary: "true",
-            clickable: "true",
-            href: "so-add-a-study?brand=",
-            heading: 'Add a study',
-            headingClasses: "nhsuk-heading-m",
-            description: 'Submit a request to add a new study'
-          }) }}
-        </li>
-        <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-          {{ card({
-            primary: "true",
-            clickable: "true",
-            href: "create-start",
-            heading: 'Create pre-screener',
-            headingClasses: "nhsuk-heading-m",
-            description: 'Select inclusion and exclusion criteria for your study'
-          }) }}
-        </li>
-        <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-          {{ card({
-            primary: "true",
-            clickable: "true",
-            href: "manage-start",
-            heading: 'Manage pre-screeners',
-            headingClasses: "nhsuk-heading-m",
-            description: 'View and manage the status of your pre-screeners'
-          }) }} 
-        </li>
-      </ul>
+	{{ table({
+	responsive: true,
+	panel: false,
+	head: [
+	{ text: 'Study name', sort: true },
+	{ text: 'Owner', sort: true },
+	{ text: 'Study ID', sort: true },
+	{ text: 'Status', sort: true },
+	{ text: 'Action' }
+	],
+	rows: [
+	[
+		{
+		header: 'Study name',
+		html: '<p>The impact of physical activity on cognitive decline in older adults</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		html: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+	[
+		{
+		header: 'Study name',
+		html: '<p>Evaluating the role of mindfulness-based stress reduction in managing chronic pain</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+	[
+		{
+		header: 'Study name',
+		html: '<p>The effects of regular exercise on memory and cognitive function</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Recruiting</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+	[
+		{
+		header: 'Study name',
+		html: '<p>The effects of sleep quality on cardiovascular health in middle-aged women</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Not eligible</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+	[
+		{
+		header: 'Study name',
+		html: '<p>Investigating the relationship between social isolation and depression in adolescents<br><span class="nhsuk-body-s">Study ID: BPOR-3628</span></p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Withdrawn</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+	[
+		{
+		header: 'Study name',
+		html: '<p>Investigating the effects of nutrition on healthy ageing</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Ready</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+  [
 
-    </div>
-  </div>
+		{
+		header: 'Study name',
+		html: '<p>add another study name</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">Recruitment ended</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	],
+  [
+
+		{
+		header: 'Study name',
+		html: '<p>add another study name</p>'
+		},
+		{
+		header: 'Researcher name',
+		text: 'Doe, Jane'
+		},
+		{
+		header: 'Last updated',
+		text: 'BPOR-2419'
+		},
+		{
+		header: 'Status',
+		html: '<strong class="nhsuk-tag nhsuk-tag--white">On hold</strong>'
+		},
+		{
+		header: 'Actions',
+		html: '<p><a href="#" class="nhsuk-link--no-visited-state">View study</a></p>'
+		}
+	]
+  ]
+	}) }}
+
+	<p>Showing 8 of 8 result(s)</p>
+
+	</div>
+</div>
 {% endblock %}
