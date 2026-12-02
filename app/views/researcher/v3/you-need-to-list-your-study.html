@@ -34,19 +34,6 @@
   html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
-{{ breadcrumb({
-  items: [
-    {
-      href: "home",
-      text: "Home"
-    },
-    {
-      href: "study-overview-1",
-      text: "Study overview"
-    }
-  ]
-}) }}
-
 {% endblock %}
 
 <!-- For adding page content -->
@@ -54,18 +41,24 @@
 {% block content %}
 
 <div class="nhsuk-grid-row">
+
+    <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
+      {% set activePage = 'my-studies' %}
+      {% include "researcher/v3/partials/side-nav.njk" %}
+    </div>
     
 	
 	<div class="nhsuk-grid-column-three-quarters">
 		<h1 class="nhsuk-heading-l">Arrange listing on our study search</h1>
 
-    <p>You will need to arrange for your study to be listed on CPMS, ISRCTN or ClinicalTrials.gov. Your study will then appear in our study search, and volunteers will be able to view it.</p>
+        <p>You will need to arrange for your study to be listed on CPMS, ISRCTN or ClinicalTrials.gov. Your study will then appear in our study search, and volunteers will be able to view your study.</p>
+
 		<h2 class="nhsuk-heading-m">What happens next</h2>
-		<p>After you arrange this, a member of our team will review the study listing and mark this task as complete.</p>
+		<p>A member of our admin team will…</p>
 
         {{ button({
             text: "Back to manage study",
-            href: "study-overview-1"
+            href: "#"
         }) }}
 	</div>
 </div>
