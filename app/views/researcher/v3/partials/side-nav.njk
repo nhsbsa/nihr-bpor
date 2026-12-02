@@ -1,0 +1,41 @@
+<!-- Use "app-side-nav__item--current" class on <li> for selected state -->
+
+<nav class="app-side-nav">
+    <h2 class="app-side-nav__heading">Dashboard</h2>
+
+    <ul class="nhsuk-list app-side-nav__list">
+        <li class="app-side-nav__item{% if activePage == 'home' %} app-side-nav__item--current{% endif %}">
+            <a class="app-side-nav__link" href="home"
+               {% if activePage == 'home' %}aria-current="page"{% endif %}>Home</a>
+        </li>
+    </ul>
+
+    <h2 class="app-side-nav__heading">Manage studies</h2>
+
+    <ul class="nhsuk-list app-side-nav__list">
+        <li class="app-side-nav__item{% if activePage == 'add-a-study' %} app-side-nav__item--current{% endif %}">
+            <a class="app-side-nav__link" href="so-add-a-study?brand="
+               {% if activePage == 'add-a-study' %}aria-current="page"{% endif %}>Add a study</a>
+        </li>
+        <li class="app-side-nav__item{% if activePage == 'my-studies' %} app-side-nav__item--current{% endif %}">
+            <a class="app-side-nav__link" href="my-studies"
+               {% if activePage == 'my-studies' %}aria-current="page"{% endif %}>My studies</a>
+        </li>
+        <li class="app-side-nav__item{% if activePage == 'create-pre-screeners' %} app-side-nav__item--current{% endif %}">
+            <a class="app-side-nav__link" href="create-start"
+               {% if activePage == 'create-pre-screeners' %}aria-current="page"{% endif %}>Create pre-screener</a>
+        </li>
+        <li class="app-side-nav__item{% if activePage == 'manage-pre-screeners' %} app-side-nav__item--current{% endif %}">
+            <a class="app-side-nav__link" href="manage-start"
+               {% if activePage == 'manage-pre-screeners' %}aria-current="page"{% endif %}>Manage pre-screeners</a>
+        </li>
+    </ul>
+
+    <h2 class="app-side-nav__heading">Support</h2>
+
+    <ul class="nhsuk-list app-side-nav__list">
+        <li class="app-side-nav__item">
+            <a class="app-side-nav__link" href="mailto:recruitregistryvolunteers@nihr.ac.uk">Email us</a>
+        </li>
+    </ul>
+</nav>
