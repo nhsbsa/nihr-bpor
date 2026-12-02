@@ -41,29 +41,12 @@
 {% block content %}
 
   <div class="nhsuk-grid-row">
+
     <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-
-      <!-- Use "app-side-nav__item--current" class on <li> for selected state -->
-
-      <nav class="app-side-nav">
-        <h2 class="app-side-nav__heading">Dashboard</h2>
-        <ul class="nhsuk-list app-side-nav__list">
-            <li class="app-side-nav__item"><a class="app-side-nav__link" href="home">Home</a></li>
-        </ul>
-        <h2 class="app-side-nav__heading">Manage studies</h2>
-        <ul class="nhsuk-list app-side-nav__list">
-            <li class="app-side-nav__item"><a class="app-side-nav__link" href="so-add-a-study?brand=">Add a study</a></li>
-            <li class="app-side-nav__item"><a class="app-side-nav__link" href="my-studies">My studies</a></li>
-            <li class="app-side-nav__item"><a class="app-side-nav__link" href="create-start">Create pre-screener</a></li>
-            <li class="app-side-nav__item app-side-nav__item--current"><a class="app-side-nav__link" href="manage-start">Manage pre-screeners</a></li>
-        </ul>
-        <h2 class="app-side-nav__heading">Support</h2>
-        <ul class="nhsuk-list app-side-nav__list">
-            <li class="app-side-nav__item"><a class="app-side-nav__link" href="mailto:recruitregistryvolunteers@nihr.ac.uk">Email us</a></li>
-        </ul>
-      </nav>
-
+      {% set activePage = 'manage-pre-screeners' %}
+      {% include "researcher/v3/partials/side-nav.njk" %}
     </div>
+    
     <div class="nhsuk-grid-column-three-quarters">
 
 {{ backLink({
