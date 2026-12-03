@@ -55,16 +55,25 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-full">
 
-	{{ table({
-	responsive: true,
-	panel: false,
+<style>
+  .study-table th:not(:first-child),
+  .study-table td:not(:first-child) {
+    white-space: nowrap;
+  }
+</style>
+
+
+{{ table({
+responsive: true,
+classes: "study-table",
+panel: false,
 	head: [
 	{ text: 'Study name', sort: true },
 	{ text: 'Owner', sort: true },
 	{ text: 'Study ID', sort: true },
 	{ text: 'CPMS ID', sort: true },
 	{ text: 'Status', sort: true },
-	{ text: 'Action' }
+	{ text: 'Tasks', sort: true }
 	],
 	rows: [
 	[
@@ -89,8 +98,8 @@
 		html: '<span hidden>1</span><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	],
 	[
@@ -115,8 +124,8 @@
 		html: '<span hidden>2</span><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p><a href="study-overview-2" class="nhsuk-link--no-visited-state">8 actions</a></p>'
+		header: 'Tasks',
+		html: '<p><a href="study-overview-2" class="nhsuk-link--no-visited-state">8 tasks</a></p>'
 		}
 	],
 	[
@@ -141,8 +150,8 @@
 		html: '<span hidden>3</span><strong class="nhsuk-tag nhsuk-tag--white">Recruiting</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	],
 	[
@@ -167,8 +176,8 @@
 		html: '<span hidden>4</span><strong class="nhsuk-tag nhsuk-tag--white">Not eligible</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	],
 	[
@@ -193,8 +202,8 @@
 		html: '<span hidden>5</span><strong class="nhsuk-tag nhsuk-tag--white">Withdrawn</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	],
 	[
@@ -219,8 +228,8 @@
 		html: '<span hidden>6</span><strong class="nhsuk-tag nhsuk-tag--white">Ready</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	],
   [
@@ -246,8 +255,8 @@
 		html: '<span hidden>7</span><strong class="nhsuk-tag nhsuk-tag--white">Recruitment ended</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	],
   [
@@ -273,12 +282,12 @@
 		html: '<span hidden>8</span><strong class="nhsuk-tag nhsuk-tag--white">On hold</strong>'
 		},
 		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
+		header: 'Tasks',
+		html: '<p></a></p>'
 		}
 	]
   ]
-	}) }}
+}) }}
 
 	<p>Showing 8 of 8 result(s)</p>
 
