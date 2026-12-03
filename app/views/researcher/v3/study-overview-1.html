@@ -31,7 +31,7 @@
   tag: {
     text: "Beta"
   },
-  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/" class="nhsuk-link--no-visited-state">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
 {{ breadcrumb({
@@ -49,22 +49,13 @@
 <!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
 {% block content %}
 
-<div class="nhsuk-grid-row">
-	<div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-		{% include "researcher/v3/partials/side-nav.njk" %}
-	</div>
-
-    <div class="nhsuk-grid-column-three-quarters">
-		{{ backLink({
-			"href": "javascript:history.go(-1)",
-			"text": "Back",
-			classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
-		}) }}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
 
       <span class="nhsuk-caption-xl">The impact of physical activity on cognitive decline in older adults</span>
       <h1 class="nhsuk-heading-xl">Study overview</h1>
       <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong></p>
-      
+
       <h2 class="nhsuk-heading-m">Study preparation</h2>
 
       {{ taskList({
@@ -75,21 +66,147 @@
               text: "Study details"
             },
             hint: {
-              text: "Enter your study details and submit for approval"
+              text: "Details from your new study submission"
             },
-            href: "study-details-1",
+            href: "study-details",
             status: {
               tag: {
-                text: "Wait for admin approval",
+                text: "Completed",
                 border: false,
                 colour: false,
                 classes: "nhsuk-u-font-weight-normal"
               }
             }
+          },
+          {
+            heading: {
+              text: "Volunteer criteria and cohorts"
+            },
+            hint: {
+              text: "Details of your parents, brothers and sisters"
+            },
+            href: "#",
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
+          },
+          {
+            heading: {
+              text: "Study sites"
+            },
+            hint: {
+              text: "Details of your parents, brothers and sisters"
+            },
+            href: "study-sites",
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
+          },
+          {
+            heading: {
+              text: "Study listing"
+            },
+            hint: {
+              text: "Details of your parents, brothers and sisters"
+            },
+            href: "you-need-to-list-your-study",
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
+          },
+              {
+            heading: {
+                text: "Cohort site assignment"
+            },
+            hint: {
+                text: "Complete study sites and cohorts first"
+            },
+            href: "#",
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
+        },
+            {
+            heading: {
+              text: "Volunteer information pages"
+            },
+            hint: {
+              text: "Details of your parents, brothers and sisters"
+            },
+            href: "volunteer-information-page",
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
+          },
+          {
+            heading: {
+              text: "Pre-screener"
+            },
+            hint: {
+              text: "Create pre-screener and send to volunteers"
+            },
+            href: "create-start",
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
           }
           ]
       }) }}
-    
+
+      <h2 class="nhsuk-heading-m">Study invites</h2>
+         {{ taskList({
+        idPrefix: "study-invites",
+        items: [
+          {
+            heading: {
+                text: "Study invites"
+            },
+            hint: {
+                text: "Complete study preparation first"
+            },
+            status: {
+                tag: {
+                text: "Cannot start yet",
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal nhsuk-u-secondary-text-colour"
+                }
+            }
+        }
+    ]
+      }) }}
+
     </div>
-</div>
+  </div>
+
 {% endblock %}
