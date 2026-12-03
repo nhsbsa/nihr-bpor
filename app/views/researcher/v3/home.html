@@ -4,6 +4,9 @@
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
+{% set currentPage = "Home" %}
+{% set activePage = "home" %}
+
 <!-- Extends the layout from /app/views/layout.html -->
 {% extends 'layout-researcher-nihr-logged-in-v3.html' %}
 <!--
@@ -31,7 +34,7 @@
   tag: {
     text: "Beta"
   },
-  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/" class="nhsuk-link--no-visited-state">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
 {% endblock %}
@@ -277,6 +280,6 @@
 
 	<p>Showing 8 of 8 result(s)</p>
 
-	</div>
-</div>
+    </div>
+  </div>
 {% endblock %}
