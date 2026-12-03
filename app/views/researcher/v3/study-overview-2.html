@@ -31,7 +31,16 @@
   tag: {
     text: "Beta"
   },
-  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/" class="nhsuk-link--no-visited-state">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+}) }}
+
+{{ breadcrumb({
+  items: [
+    {
+      href: "home",
+      text: "Home"
+    }
+  ]
 }) }}
 
 {% endblock %}
@@ -40,24 +49,14 @@
 <!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
 {% block content %}
 
-<div class="nhsuk-grid-row">
-	<div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-		{% include "researcher/v3/partials/side-nav.njk" %}
-	</div>
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
 
-  		{{ backLink({
-    "href": "javascript:history.go(-1)",
-    "text": "Back",
-    classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
-}) }}
-
-    <div class="nhsuk-grid-column-three-quarters">
       <span class="nhsuk-caption-xl">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</span>
-      <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-2">Study overview</h1>
-      <p class="nhsuk-u-margin-bottom-8"><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong></p>
-	  <!---<p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong></p>---->
+      <h1 class="nhsuk-heading-xl">Study overview</h1>
+      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong></p>
       
-	  <h2 class="nhsuk-heading-m">Study preparation</h2>
+      <h2 class="nhsuk-heading-m">Study preparation</h2>
 
       {{ taskList({
         idPrefix: "study-preparation",
@@ -66,15 +65,14 @@
             heading: {
               text: "Study details"
             },
-            hint: {
-              text: "Enter your study details and submit for approval"
-            },
-            href: "study-details-2",
+            href: "study-details",
             status: {
-            tag: {
+              tag: {
                 text: "Completed",
-                classes: "nhsuk-tag--green"
-            }
+                border: false,
+                colour: false,
+                classes: "nhsuk-u-font-weight-normal"
+              }
             }
           },
           {
@@ -82,7 +80,7 @@
               text: "Volunteer criteria and cohorts"
             },
             hint: {
-              text: "Enter your volunteer criteria and create cohorts"
+              text: "Details of your parents, brothers and sisters"
             },
             href: "#",
             status: {
@@ -97,13 +95,13 @@
               text: "Study sites"
             },
             hint: {
-              text: "Select the sites where your study is taking place"
+              text: "Details of your parents, brothers and sisters"
             },
             href: "study-sites",
             status: {
               tag: {
-                text: "Completed",
-                colour: "green"
+                text: "Incomplete",
+                colour: "blue"
               }
             }
           }, 
@@ -112,9 +110,9 @@
               text: "Study listing"
             },
             hint: {
-              text: "Check if your study is listed on CPMS, ISRCTN or ClinicalTrials.gov"
+              text: "Details of your parents, brothers and sisters"
             },
-            href: "have-you-listed-your-study",
+            href: "#",
             status: {
               tag: {
                 text: "Incomplete",
@@ -127,9 +125,8 @@
                 text: "Cohort site assignment"
             },
             hint: {
-                text: "Assign your cohorts to study sites"
+                text: "Complete study sites and cohorts first"
             },
-            href: "#",
             status: {
                 tag: {
                 text: "Cannot start yet",
@@ -141,12 +138,12 @@
         },
             {
             heading: {
-              text: "Volunteer information page"
+              text: "Volunteer information pages"
             },
             hint: {
-              text: "Create the website study page your volunteers will see"
+              text: "Details of your parents, brothers and sisters"
             },
-            href: "volunteer-information-page-overview",
+            href: "volunteer-information-page",
             status: {
               tag: {
                 text: "Incomplete",
@@ -159,9 +156,9 @@
               text: "Pre-screener"
             },
             hint: {
-              text: "Create a pre-screener and send it to volunteers"
+              text: "Create pre-screener and send to volunteers"
             },
-            href: "pre-screener-overview",
+            href: "pre-screener",
             status: {
               tag: {
                 text: "Incomplete",
@@ -172,7 +169,7 @@
           ]
       }) }}
 
-      <h2 class="nhsuk-heading-m">Study recruitment</h2>
+      <h2 class="nhsuk-heading-m">Study invites</h2>
          {{ taskList({
         idPrefix: "study-invites",
         items: [
@@ -181,7 +178,7 @@
                 text: "Study invites"
             },
             hint: {
-                text: "Create and send study invites to volunteers"
+                text: "Complete study preparation first"
             },
             status: {
                 tag: {
@@ -196,5 +193,6 @@
       }) }}
 
     </div>
-</div>
+  </div>
+
 {% endblock %}
