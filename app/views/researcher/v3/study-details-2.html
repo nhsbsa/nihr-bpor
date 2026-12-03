@@ -1,0 +1,413 @@
+<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
+
+{% set currentPage = "study-details" %}
+
+<!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+
+<!-- Extends the layout from /app/views/layout.html -->
+{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+<!--
+  In /app/views/layout.html you can:
+    - change the header and footer
+    - add custom CSS and JavaScript
+-->
+
+<!--
+  Use this to set the page name which will appear at the
+  start of the <title> tag, followed by the service name.
+  This is often not needed on the homepage, where only the
+  service name is needed. You can also reuse this variable
+  within the <h1>, where they are the same.
+-->
+{% set pageName = "The impact of physical activity on cognitive decline in older adults" %}
+
+{% set containerClasses = "nihr-dashboard" %}
+
+<!-- For adding a breadcrumb or back link -->
+<!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
+{% block beforeContent %}
+
+{{ nhsukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+}) }}
+
+{{ breadcrumb({
+  items: [
+    {
+      href: "home",
+      text: "Home"
+    },
+    {
+      href: "study-overview-2",
+      text: "Study overview"
+    }
+  ]
+}) }}
+
+{% endblock %}
+
+<!-- For adding page content -->
+<!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
+{% block content %}
+
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+    <span class="nhsuk-caption-xl">The impact of physical activity on cognitive decline in older adults</span>
+    <h1 class="nhsuk-heading-xl">Study details</h1>
+    <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Complete</strong></p>
+
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Service details",
+      size: "m"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Service name"
+      },
+      value: {
+        text: "Recruit Registry Volunteers"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Primary contact details",
+      size: "m"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Title"
+      },
+      value: {
+        text: "Mr"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "First name"
+      },
+      value: {
+        text: "Dwayne"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Last name"
+      },
+      value: {
+        text: "Reed"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        text: "dwayne.reed@ucl.co.uk"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Organisation"
+      },
+      value: {
+        text: "University of Leeds"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Chief investigator details",
+      size: "m"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Title"
+      },
+      value: {
+        text: "Mr"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "First name"
+      },
+      value: {
+        text: "Dwayne"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Last name"
+      },
+      value: {
+        text: "Reed"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        text: "dwayne.reed@ucl.co.uk"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Organisation"
+      },
+      value: {
+        text: "University of Leeds"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Portfolio and funding",
+      size: "m"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Included in the Research Delivery Network (RDN) portfolio?"
+      },
+      value: {
+        text: "Yes"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Ethics approval?"
+      },
+      value: {
+        text: "Yes"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Study sponsor(s)"
+      },
+      value: {
+        text: "University of Leeds"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Study details",
+      size: "m"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Study name"
+      },
+      value: {
+        text: "The impact of physical activity on cognitive decline in older adults"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Study description"
+      },
+      value: {
+        text: "Regular physical activity helps slow age-related cognitive decline"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }, 
+    {
+      key: {
+        text: "Target population"
+      },
+      value: {
+        text: "Females aged 50+"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "service name"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+      {% endblock %}

@@ -1,6 +1,6 @@
 <!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
 
-{% set currentPage = "Home" %}
+{% set currentPage = "study-overview-2" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
@@ -54,8 +54,7 @@
 
       <span class="nhsuk-caption-xl">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</span>
       <h1 class="nhsuk-heading-xl">Study overview</h1>
-      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong></p>
-      
+      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong></p>
       <h2 class="nhsuk-heading-m">Study preparation</h2>
 
       {{ taskList({
@@ -65,14 +64,15 @@
             heading: {
               text: "Study details"
             },
-            href: "study-details",
+            hint: {
+              text: "Details of your study"
+            },
+            href: "study-details-2",
             status: {
-              tag: {
-                text: "Completed",
-                border: false,
-                colour: false,
-                classes: "nhsuk-u-font-weight-normal"
-              }
+            tag: {
+                text: "Complete",
+                classes: "nhsuk-tag--green"
+            }
             }
           },
           {
@@ -80,7 +80,7 @@
               text: "Volunteer criteria and cohorts"
             },
             hint: {
-              text: "Details of your parents, brothers and sisters"
+              text: "Details of volunteer criteria and cohorts"
             },
             href: "#",
             status: {
@@ -95,13 +95,13 @@
               text: "Study sites"
             },
             hint: {
-              text: "Details of your parents, brothers and sisters"
+              text: "Details of where your study is taking place"
             },
             href: "study-sites",
             status: {
               tag: {
-                text: "Incomplete",
-                colour: "blue"
+                text: "Complete",
+                colour: "green"
               }
             }
           }, 
@@ -110,9 +110,9 @@
               text: "Study listing"
             },
             hint: {
-              text: "Details of your parents, brothers and sisters"
+              text: "Details of where your study is listed"
             },
-            href: "#",
+            href: "have-you-listed-your-study",
             status: {
               tag: {
                 text: "Incomplete",
@@ -125,8 +125,9 @@
                 text: "Cohort site assignment"
             },
             hint: {
-                text: "Complete study sites and cohorts first"
+                text: "Details of cohort site assignment"
             },
+            href: "#",
             status: {
                 tag: {
                 text: "Cannot start yet",
@@ -141,7 +142,7 @@
               text: "Volunteer information pages"
             },
             hint: {
-              text: "Details of your parents, brothers and sisters"
+              text: "Details of your volunteer"
             },
             href: "volunteer-information-page",
             status: {
@@ -158,7 +159,7 @@
             hint: {
               text: "Create pre-screener and send to volunteers"
             },
-            href: "pre-screener",
+            href: "create-start",
             status: {
               tag: {
                 text: "Incomplete",
