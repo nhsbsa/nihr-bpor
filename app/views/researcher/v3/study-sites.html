@@ -1,0 +1,110 @@
+<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
+
+{% set currentPage = "study-sites" %}
+
+<!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+
+<!-- Extends the layout from /app/views/layout.html -->
+{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+<!--
+  In /app/views/layout.html you can:
+    - change the header and footer
+    - add custom CSS and JavaScript
+-->
+
+<!--
+  Use this to set the page name which will appear at the
+  start of the <title> tag, followed by the service name.
+  This is often not needed on the homepage, where only the
+  service name is needed. You can also reuse this variable
+  within the <h1>, where they are the same.
+-->
+{% set pageName = "The impact of physical activity on cognitive decline in older adults" %}
+
+{% set containerClasses = "nihr-dashboard" %}
+
+<!-- For adding a breadcrumb or back link -->
+<!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
+{% block beforeContent %}
+
+{{ nhsukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+}) }}
+
+{{ breadcrumb({
+  items: [
+    {
+      href: "home",
+      text: "Home"
+    },
+    {
+      href: "study-overview-1",
+      text: "Study overview"
+    }
+  ]
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <span class="nhsuk-caption-xl">The impact of physical activity on cognitive decline in older adults</span>
+      <h1 class="nhsuk-heading-xl">Study sites</h1>
+      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Complete</strong></p>
+    </div>
+    <div class="nhsuk-grid-column-one-third nhsuk-u-text-align-right">
+      {{ button({
+        text: "Add a site",
+        href: "#"
+      }) }}
+    </div>
+  </div>
+
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+      <h2 class="nhsuk-heading-m">Current sites</h2>
+
+      {{ table({
+        responsive: true,
+        panel: false,
+        head: [
+          { text: 'Site name' },
+          { text: 'ODS / code' },
+          { text: 'Coverage' },
+          { text: 'Distance (miles)' },
+          { text: 'Actions' }
+        ],
+        rows: [
+          [
+            { header: 'Site name', text: "King's Cross Hospital" },
+            { header: 'ODS / code', text: 'G3472185' },
+            { header: 'Coverage', text: 'Radius from site' },
+            { header: 'Distance (miles)', text: '5 miles' },
+            {
+              header: 'Actions',
+              html: '<a href="#" class="nhsuk-link--no-visited-state nhsuk-u-margin-right-3">Edit<span class="nhsuk-u-visually-hidden"> King&#39;s Cross Hospital</span></a><a href="#" class="nhsuk-link--no-visited-state">Remove<span class="nhsuk-u-visually-hidden"> King&#39;s Cross Hospital</span></a>'
+            }
+          ],
+          [
+            { header: 'Site name', text: 'Leeds Teaching Hospitals NHS Trust' },
+            { header: 'ODS / code', text: 'RH8' },
+            { header: 'Coverage', text: 'Radius from site' },
+            { header: 'Distance (miles)', text: '10 miles' },
+            {
+              header: 'Actions',
+              html: '<a href="#" class="nhsuk-link--no-visited-state nhsuk-u-margin-right-3">Edit<span class="nhsuk-u-visually-hidden"> Leeds Teaching Hospitals NHS Trust</span></a><a href="#" class="nhsuk-link--no-visited-state">Remove<span class="nhsuk-u-visually-hidden"> Leeds Teaching Hospitals NHS Trust</span></a>'
+            }
+          ]
+        ]
+      }) }}
+
+    </div>
+  </div>
+
+{% endblock %}

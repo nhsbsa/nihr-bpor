@@ -1,0 +1,76 @@
+<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
+
+{% set currentPage = "volunteer-information-page" %}
+
+<!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+
+<!-- Extends the layout from /app/views/layout.html -->
+{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+<!--
+  In /app/views/layout.html you can:
+    - change the header and footer
+    - add custom CSS and JavaScript
+-->
+
+<!--
+  Use this to set the page name which will appear at the
+  start of the <title> tag, followed by the service name.
+  This is often not needed on the homepage, where only the
+  service name is needed. You can also reuse this variable
+  within the <h1>, where they are the same.
+-->
+{% set pageName = "The impact of physical activity on cognitive decline in older adults" %}
+
+{% set containerClasses = "nihr-dashboard" %}
+
+<!-- For adding a breadcrumb or back link -->
+<!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
+{% block beforeContent %}
+
+{{ nhsukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+}) }}
+
+{{ breadcrumb({
+  items: [
+    {
+      href: "home",
+      text: "Home"
+    },
+    {
+      href: "study-overview-1",
+      text: "Study overview"
+    }
+  ]
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+ <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+      <span class="nhsuk-caption-xl">The impact of physical activity on cognitive decline in older adults</span>
+      <h1 class="nhsuk-heading-xl">Volunteer information page</h1>
+        <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--blue">Incomplete</strong></p>
+
+      <h2 class="nhsuk-heading-m">Overview</h2>
+      <p>After collaborating with the researcher and finalising the content of the 'volunteer study information' form, you will need to fill out this form.</p>
+      <p>This form has the same questions in the same order as the volunteer study information form. Make sure you have it open, as you will need to copy-paste most of the information.</p>
+      <p>Not all fields are required, you can skip those that are not applicable to the study you're filling the form for.</p>
+
+        {{ button({
+        text: "Start"
+        }) }}
+
+    </div>
+  </div>
+
+{% endblock %}
