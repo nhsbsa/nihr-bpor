@@ -34,6 +34,19 @@
   html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
+{{ breadcrumb({
+items: [
+    {
+      href: "home",
+      text: "Home"
+    },
+    {
+      href: "study-overview-2",
+      text: "Study overview"
+    }
+  ]
+}) }}
+
 {% endblock %}
 
 <!-- For adding page content -->
@@ -48,11 +61,6 @@
     
 
 	<div class="nhsuk-grid-column-three-quarters">
-		{{ backLink({
-            "href": "check-study-ready-to-recruit",
-            "text": "Back",
-            classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
-        }) }}
 		<form action="/{{folder}}/{{subfolder}}/have-you-listed-your-study" method="post" novalidate>
 			{{ radios({
 				fieldset: {
