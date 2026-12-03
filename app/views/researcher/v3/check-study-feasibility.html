@@ -1,11 +1,11 @@
-<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
+<!-- USE THE activePage VARIABLE TO SHOW THE SELECTED STATE ON NAVIGATION -->
 
-{% set currentPage = "Home" %}
+{% set activePage = "check-study-feasibility" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
 <!-- Extends the layout from /app/views/layout.html -->
-{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+{% extends 'layout-researcher-nihr-logged-in-v3.html' %}
 
 {% set pageName = "Check study feasibility" %}
 
@@ -79,7 +79,6 @@
 
 <div class="nhsuk-grid-row" id="top">
 	<div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-		{% set activePage = 'check-study-feasibility' %}
 		{% include "researcher/v3/partials/side-nav.njk" %}
 	</div>
 
@@ -547,13 +546,26 @@
 
 		</div>
 
-		<button class="nhsuk-button nhsuk-u-margin-right-4" data-module="nhsuk-button" type="button" id="run-feasibility">
-			Run feasibility check
-		</button>
+		<div class="nhsuk-button-group">
+		{{ button({
+		text: "Run feasibility check",
+		type: "button",
+		attributes: {
+			id: "run-feasibility",
+			"data-module": "nhsuk-button"
+		}
+		}) }}
 
-		<button class="nhsuk-button nhsuk-button--secondary" data-module="nhsuk-button" type="button" id="clear-filters">
-			Clear filters
-		</button>
+		{{ button({
+		text: "Clear filters",
+		type: "button",
+		classes: "nhsuk-button--secondary",
+		attributes: {
+			id: "clear-filters",
+			"data-module": "nhsuk-button"
+		}
+		}) }}
+		</div>
 
 	</div>
 </div>

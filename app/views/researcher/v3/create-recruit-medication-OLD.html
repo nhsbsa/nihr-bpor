@@ -1,11 +1,11 @@
-<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
+<!-- USE THE activePage VARIABLE TO SHOW THE SELECTED STATE ON NAVIGATION -->
 
-{% set currentPage = "Create pre-screener" %}
+{% set activePage = "create-pre-screeners" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
 <!-- Extends the layout from /app/views/layout.html -->
-{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+{% extends 'layout-researcher-nihr-logged-in-v3.html' %}
 <!--
   In /app/views/layout.html you can:
     - change the header and footer
@@ -43,7 +43,6 @@
   <div class="nhsuk-grid-row">
 
     <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-      {% set activePage = 'create-pre-screeners' %}
       {% include "researcher/v3/partials/side-nav.njk" %}
     </div>
     
