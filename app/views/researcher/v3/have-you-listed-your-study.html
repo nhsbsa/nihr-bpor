@@ -1,6 +1,6 @@
 <!-- USE THE activePage VARIABLE TO SHOW THE SELECTED STATE ON NAVIGATION -->
 
-{% set activePage = "Have you arranged for your study to be listed?" %}
+{% set activePage = "my-studies" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
@@ -40,13 +40,11 @@
 <!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
 {% block content %}
 
-	  {{ backLink({
+{{ backLink({
     "href": "javascript:history.go(-1)",
     "text": "Back",
     classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
 }) }}
-
-
 <div class="nhsuk-grid-row">
 
     <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
