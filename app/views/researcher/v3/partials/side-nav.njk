@@ -13,21 +13,18 @@
     <h2 class="app-side-nav__heading">Manage studies</h2>
 
     <ul class="nhsuk-list app-side-nav__list">
-        <li class="app-side-nav__item{% if activePage == 'add-a-study' %} app-side-nav__item--current{% endif %}">
-            <a class="app-side-nav__link" href="so-add-a-study?brand="
-               {% if activePage == 'add-a-study' %}aria-current="page"{% endif %}>Add a study</a>
-        </li>
         <li class="app-side-nav__item{% if activePage == 'my-studies' %} app-side-nav__item--current{% endif %}">
             <a class="app-side-nav__link" href="my-studies"
                {% if activePage == 'my-studies' %}aria-current="page"{% endif %}>My studies</a>
         </li>
-        <li class="app-side-nav__item{% if activePage == 'create-pre-screeners' %} app-side-nav__item--current{% endif %}">
-            <a class="app-side-nav__link" href="create-start"
-               {% if activePage == 'create-pre-screeners' %}aria-current="page"{% endif %}>Create pre-screener</a>
-        </li>
-        <li class="app-side-nav__item{% if activePage == 'manage-pre-screeners' %} app-side-nav__item--current{% endif %}">
-            <a class="app-side-nav__link" href="manage-start"
-               {% if activePage == 'manage-pre-screeners' %}aria-current="page"{% endif %}>Manage pre-screeners</a>
+    </ul>
+
+    <h2 class="app-side-nav__heading">Tools</h2>
+
+    <ul class="nhsuk-list app-side-nav__list">
+        <li class="app-side-nav__item{% if activePage == 'check-feasibility' %} app-side-nav__item--current{% endif %}">
+            <a class="app-side-nav__link" href="check-feasibility"
+               {% if activePage == 'check-feasibility' %}aria-current="page"{% endif %}>Check feasibility</a>
         </li>
     </ul>
 
