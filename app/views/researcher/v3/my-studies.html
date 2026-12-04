@@ -63,6 +63,15 @@
 		<div class="nhsuk-grid-row">
 			<div class="nhsuk-grid-column-full">
 
+<style>
+  .nhsuk-table th:nth-child(3),
+  .nhsuk-table th:nth-child(4),
+  .nhsuk-table td:nth-child(3),
+  .nhsuk-table td:nth-child(4) {
+    white-space: nowrap;
+  }
+</style>
+
 			{{ table({
 				responsive: true,
 				panel: false,
@@ -72,7 +81,7 @@
 					{ text: 'Study ID', sort: true },
 					{ text: 'CPMS ID', sort: true },
 					{ text: 'Status', sort: true },
-					{ text: 'Tasks' }
+					{ text: 'Tasks', sort: true }
 				],
 			rows: [
 			[
@@ -94,7 +103,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>1</span><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">1</span><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong>'
 				},
 				{
 				header: 'Tasks',
@@ -120,7 +129,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>2</span><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">2</span><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong>'
 				},
 				{
 				header: 'Tasks',
@@ -146,7 +155,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>3</span><strong class="nhsuk-tag nhsuk-tag--white">Recruiting</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">3</span><strong class="nhsuk-tag nhsuk-tag--white">Recruiting</strong>'
 				},
 				{
 				header: 'Tasks',
@@ -172,7 +181,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>4</span><strong class="nhsuk-tag nhsuk-tag--white">Not eligible</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">4</span><strong class="nhsuk-tag nhsuk-tag--white">Not eligible</strong>'
 				},
 				{
 				header: 'Actions',
@@ -198,7 +207,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>5</span><strong class="nhsuk-tag nhsuk-tag--white">Withdrawn</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">5</span><strong class="nhsuk-tag nhsuk-tag--white">Withdrawn</strong>'
 				},
 				{
 				header: 'Tasks',
@@ -224,7 +233,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>6</span><strong class="nhsuk-tag nhsuk-tag--white">Ready</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">6</span><strong class="nhsuk-tag nhsuk-tag--white">Ready</strong>'
 				},
 				{
 				header: 'Tasks',
@@ -251,7 +260,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>7</span><strong class="nhsuk-tag nhsuk-tag--white">Recruitment ended</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">7</span><strong class="nhsuk-tag nhsuk-tag--white">Recruitment ended</strong>'
 				},
 				{
 				header: 'Actions',
@@ -278,7 +287,7 @@
 				},
 				{
 				header: 'Status',
-				html: '<span hidden>8</span><strong class="nhsuk-tag nhsuk-tag--white">On hold</strong>'
+				html: '<span class="nhsuk-u-visually-hidden" aria-hidden="true">8</span><strong class="nhsuk-tag nhsuk-tag--white">On hold</strong>'
 				},
 				{
 				header: 'Actions',
