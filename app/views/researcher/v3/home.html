@@ -4,6 +4,9 @@
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
+{% set currentPage = "Home" %}
+{% set activePage = "home" %}
+
 <!-- Extends the layout from /app/views/layout.html -->
 {% extends 'layout-researcher-nihr-logged-in-v2.html' %}
 <!--
@@ -31,7 +34,7 @@
   tag: {
     text: "Beta"
   },
-  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/" class="nhsuk-link--no-visited-state">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
 {% endblock %}
@@ -289,8 +292,44 @@ panel: false,
   ]
 }) }}
 
-	<p>Showing 8 of 8 result(s)</p>
+    </div>
+    <div class="nhsuk-grid-column-three-quarters">
+		
+<h1>Recruit registry volunteers</h1>
 
-	</div>
-</div>
+      <ul class="nhsuk-grid-row nhsuk-card-group">
+        <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
+          {{ card({
+            primary: "true",
+            clickable: "true",
+            href: "so-add-a-study?brand=",
+            heading: 'Add a study',
+            headingClasses: "nhsuk-heading-m",
+            description: 'Submit a request to add a new study'
+          }) }}
+        </li>
+        <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
+          {{ card({
+            primary: "true",
+            clickable: "true",
+            href: "create-start",
+            heading: 'Create pre-screener',
+            headingClasses: "nhsuk-heading-m",
+            description: 'Select inclusion and exclusion criteria for your study'
+          }) }}
+        </li>
+        <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
+          {{ card({
+            primary: "true",
+            clickable: "true",
+            href: "manage-start",
+            heading: 'Manage pre-screeners',
+            headingClasses: "nhsuk-heading-m",
+            description: 'View and manage the status of your pre-screeners'
+          }) }}
+        </li>
+      </ul>
+
+    </div>
+  </div>
 {% endblock %}
