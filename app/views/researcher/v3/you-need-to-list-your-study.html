@@ -34,6 +34,19 @@
   html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
+{{ breadcrumb({
+  items: [
+    {
+      href: "home",
+      text: "Home"
+    },
+    {
+      href: "study-overview-1",
+      text: "Study overview"
+    }
+  ]
+}) }}
+
 {% endblock %}
 
 <!-- For adding page content -->
@@ -41,11 +54,6 @@
 {% block content %}
 
 <div class="nhsuk-grid-row">
-
-    <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-      {% set activePage = 'my-studies' %}
-      {% include "researcher/v3/partials/side-nav.njk" %}
-    </div>
     
 	
 	<div class="nhsuk-grid-column-three-quarters">
@@ -57,7 +65,7 @@
 
         {{ button({
             text: "Back to manage study",
-            href: "#"
+            href: "study-overview-1"
         }) }}
 	</div>
 </div>
