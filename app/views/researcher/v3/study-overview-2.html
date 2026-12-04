@@ -1,6 +1,6 @@
 <!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
 
-{% set currentPage = "study-overview-2" %}
+{% set currentPage = "Home" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
@@ -31,16 +31,7 @@
   tag: {
     text: "Beta"
   },
-  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
-}) }}
-
-{{ breadcrumb({
-  items: [
-    {
-      href: "home",
-      text: "Home"
-    }
-  ]
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/" class="nhsuk-link--no-visited-state">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
 {% endblock %}
@@ -49,13 +40,24 @@
 <!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
 {% block content %}
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-full">
+<div class="nhsuk-grid-row">
+	<div class="nhsuk-grid-column-one-quarter hide-on-mobile">
+		{% include "researcher/v3/partials/side-nav.njk" %}
+	</div>
+
+    <div class="nhsuk-grid-column-three-quarters">
+		{{ backLink({
+    "href": "javascript:history.go(-1)",
+    "text": "Back",
+    classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
+}) }}
 
       <span class="nhsuk-caption-xl">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</span>
       <h1 class="nhsuk-heading-xl">Study overview</h1>
-      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong></p>
-      <h2 class="nhsuk-heading-m">Study preparation</h2>
+
+	  <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong></p>
+
+	  <h2 class="nhsuk-heading-m">Study preparation</h2>
 
       {{ taskList({
         idPrefix: "study-preparation",
@@ -194,6 +196,5 @@
       }) }}
 
     </div>
-  </div>
-
+</div>
 {% endblock %}
