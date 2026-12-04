@@ -34,78 +34,75 @@
   html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
-{{ breadcrumb({
-  items: [
-    {
-      href: "home",
-      text: "Home"
-    },
-    {
-      href: "study-overview-2",
-      text: "Study overview"
-    }
-  ]
-}) }}
-
 {% endblock %}
 
 {% block content %}
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      <span class="nhsuk-caption-xl">The impact of physical activity on cognitive decline in older adults</span>
-      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong></p>
-      <h1 class="nhsuk-heading-xl">Study sites</h1>
-      <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--white">Completed</strong></p>
-    </div>
-    <div class="nhsuk-grid-column-one-third nhsuk-u-text-align-right">
-      {{ button({
-        text: "Add a site",
-        href: "#"
-      }) }}
-    </div>
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
+    {% include "researcher/v3/partials/side-nav.njk" %}
   </div>
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-full">
 
-      <h2 class="nhsuk-heading-m">Current sites</h2>
+  <div class="nhsuk-grid-column-three-quarters">
+  {{ backLink({
+    "href": "javascript:history.go(-1)",
+    "text": "Back",
+    classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
+}) }}
 
-      {{ table({
-        responsive: true,
-        panel: false,
-        head: [
-          { text: 'Site name' },
-          { text: 'ODS / code' },
-          { text: 'Coverage' },
-          { text: 'Distance (miles)' },
-          { text: 'Actions' }
+    <div class="nhsuk-grid-row">
+      <div class="nhsuk-grid-column-two-thirds">
+      <span class="nhsuk-caption-xl">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</span>
+      <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-2">Study sites</h1>
+    <p class="nhsuk-u-margin-bottom-2"><strong>Study status:</strong> Prepare to recruit</p>
+    <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--green">Completed</strong></p>
+      </div>
+      <div class="nhsuk-grid-column-one-third nhsuk-u-text-align-right">
+        {{ button({
+          text: "Add a site",
+          href: "#"
+        }) }}
+      </div>
+    </div>
+
+    <h2 class="nhsuk-heading-m">Current sites</h2>
+
+    {{ table({
+      responsive: true,
+      panel: false,
+      head: [
+        { text: 'Site name' },
+        { text: 'ODS / code' },
+        { text: 'Coverage' },
+        { text: 'Distance (miles)' },
+        { text: 'Actions' }
+      ],
+      rows: [
+        [
+          { header: 'Site name', text: "King's Cross Hospital" },
+          { header: 'ODS / code', text: 'G3472185' },
+          { header: 'Coverage', text: 'Radius from site' },
+          { header: 'Distance (miles)', text: '5 miles' },
+          {
+            header: 'Actions',
+            html: '<a href="#" class="nhsuk-link--no-visited-state nhsuk-u-margin-right-3">Edit<span class="nhsuk-u-visually-hidden"> King&#39;s Cross Hospital</span></a><a href="#" class="nhsuk-link--no-visited-state">Remove<span class="nhsuk-u-visually-hidden"> King&#39;s Cross Hospital</span></a>'
+          }
         ],
-        rows: [
-          [
-            { header: 'Site name', text: "King's Cross Hospital" },
-            { header: 'ODS / code', text: 'G3472185' },
-            { header: 'Coverage', text: 'Radius from site' },
-            { header: 'Distance (miles)', text: '5 miles' },
-            {
-              header: 'Actions',
-              html: '<a href="#" class="nhsuk-link--no-visited-state nhsuk-u-margin-right-3">Edit<span class="nhsuk-u-visually-hidden"> King&#39;s Cross Hospital</span></a><a href="#" class="nhsuk-link--no-visited-state">Remove<span class="nhsuk-u-visually-hidden"> King&#39;s Cross Hospital</span></a>'
-            }
-          ],
-          [
-            { header: 'Site name', text: 'Leeds Teaching Hospitals NHS Trust' },
-            { header: 'ODS / code', text: 'RH8' },
-            { header: 'Coverage', text: 'Radius from site' },
-            { header: 'Distance (miles)', text: '10 miles' },
-            {
-              header: 'Actions',
-              html: '<a href="#" class="nhsuk-link--no-visited-state nhsuk-u-margin-right-3">Edit<span class="nhsuk-u-visually-hidden"> Leeds Teaching Hospitals NHS Trust</span></a><a href="#" class="nhsuk-link--no-visited-state">Remove<span class="nhsuk-u-visually-hidden"> Leeds Teaching Hospitals NHS Trust</span></a>'
-            }
-          ]
+        [
+          { header: 'Site name', text: 'Leeds Teaching Hospitals NHS Trust' },
+          { header: 'ODS / code', text: 'RH8' },
+          { header: 'Coverage', text: 'Radius from site' },
+          { header: 'Distance (miles)', text: '10 miles' },
+          {
+            header: 'Actions',
+            html: '<a href="#" class="nhsuk-link--no-visited-state nhsuk-u-margin-right-3">Edit<span class="nhsuk-u-visually-hidden"> Leeds Teaching Hospitals NHS Trust</span></a><a href="#" class="nhsuk-link--no-visited-state">Remove<span class="nhsuk-u-visually-hidden"> Leeds Teaching Hospitals NHS Trust</span></a>'
+          }
         ]
-      }) }}
+      ]
+    }) }}
 
-    </div>
   </div>
+</div>
 
 {% endblock %}

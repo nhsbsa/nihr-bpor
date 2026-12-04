@@ -34,34 +34,24 @@
   html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
 }) }}
 
-{{ breadcrumb({
-  items: [
-    {
-      href: "home",
-      text: "Home"
-    },
-    {
-      href: "study-overview-2",
-      text: "Study overview"
-    }
-  ]
-}) }}
-
 {% endblock %}
 
 {% block content %}
 
+
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-full">
 
- <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-full">
 
-      <span class="nhsuk-caption-xl">The impact of physical activity on cognitive decline in older adults</span>
-      <h1 class="nhsuk-heading-xl">Volunteer information page</h1>
-        <p class="nhsuk-u-margin-bottom-6"><strong class="nhsuk-tag nhsuk-tag--blue">Incomplete</strong></p>
+  <div class="nhsuk-grid-column-three-quarters">
+  {{ backLink({
+    "href": "javascript:history.go(-1)",
+    "text": "Back",
+    classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
+}) }}
 
-      <h2 class="nhsuk-heading-m">Overview</h2>
+      <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-6">Volunteer information page</h1>
+
 <p>Use this form to tell us about your study. We'll use the information to show your study to volunteers.</p>
 <p>If you've already completed the 'volunteer study information' form, keep it open. This form asks the same questions in the same order, so you can copy and paste most of your answers across.</p>
 <p>You do not need to answer every question. Skip any that do not apply to your study.</p>
