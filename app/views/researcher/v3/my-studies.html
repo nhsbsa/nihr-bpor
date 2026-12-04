@@ -41,255 +41,257 @@
 {% block content %}
 
 <div class="nhsuk-grid-row">
+	<div class="nhsuk-grid-column-one-quarter hide-on-mobile">
+		{% set activePage = 'my-studies' %}
+		{% include "researcher/v3/partials/side-nav.njk" %}
+	</div>
 
-  <div class="nhsuk-grid-column-one-quarter">
-    {% include "researcher/v3/partials/side-nav.njk" %}
-  </div>
+  	<div class="nhsuk-grid-column-three-quarters">
 
-  <div class="nhsuk-grid-column-three-quarters">
+		<div class="nhsuk-grid-row">
+			<div class="nhsuk-grid-column-two-thirds">
+				<h1>My studies</h1>
+			</div>
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      <h1>My studies</h1>
-    </div>
-    <div class="nhsuk-grid-column-one-third nhsuk-u-text-align-right">
-      {{ button({
-        text: "Add a study",
-        href: "so-add-a-study?brand="
-      }) }}
-    </div>
-  </div>
+			<div class="nhsuk-grid-column-one-third nhsuk-u-text-align-right">
+				{{ button({
+					text: "Add a study",
+					href: "so-add-a-study?brand="
+				}) }}
+			</div>
+		</div>
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-full">
+		<div class="nhsuk-grid-row">
+			<div class="nhsuk-grid-column-full">
 
-	{{ table({
-	responsive: true,
-	panel: false,
-	head: [
-	{ text: 'Study name', sort: true },
-	{ text: 'Owner', sort: true },
-	{ text: 'Study ID', sort: true },
-	{ text: 'CPMS ID', sort: true },
-	{ text: 'Status', sort: true },
-	{ text: 'Action' }
-	],
-	rows: [
-	[
-		{
-		header: 'Study name',
-		html: '<p><a href="/researcher/v3/study-overview-1" class="nhsuk-link--no-visited-state">The impact of physical activity on cognitive decline in older adults</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		html: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>1</span><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	],
-	[
-		{
-		header: 'Study name',
-		html: '<p><a href="study-overview-2" class="nhsuk-link--no-visited-state">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>2</span><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p><a href="study-overview-2" class="nhsuk-link--no-visited-state">8 actions</a></p>'
-		}
-	],
-	[
-		{
-		header: 'Study name',
-		html: '<p><a href="#" class="nhsuk-link--no-visited-state">The effects of regular exercise on memory and cognitive function</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>3</span><strong class="nhsuk-tag nhsuk-tag--white">Recruiting</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	],
-	[
-		{
-		header: 'Study name',
-		html: '<p><a href="#" class="nhsuk-link--no-visited-state">The effects of sleep quality on cardiovascular health in middle-aged women</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>4</span><strong class="nhsuk-tag nhsuk-tag--white">Not eligible</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	],
-	[
-		{
-		header: 'Study name',
-		html: '<p><a href="#" class="nhsuk-link--no-visited-state">Investigating the relationship between social isolation and depression in adolescents</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>5</span><strong class="nhsuk-tag nhsuk-tag--white">Withdrawn</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	],
-	[
-		{
-		header: 'Study name',
-		html: '<p><a href="#" class="nhsuk-link--no-visited-state">Investigating the effects of nutrition on healthy ageing</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>6</span><strong class="nhsuk-tag nhsuk-tag--white">Ready</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	],
-  [
+			{{ table({
+				responsive: true,
+				panel: false,
+				head: [
+					{ text: 'Study name', sort: true },
+					{ text: 'Owner', sort: true },
+					{ text: 'Study ID', sort: true },
+					{ text: 'CPMS ID', sort: true },
+					{ text: 'Status', sort: true },
+					{ text: 'Action' }
+				],
+			rows: [
+			[
+				{
+				header: 'Study name',
+				html: '<p><a href="/researcher/v3/study-overview-1" class="nhsuk-link--no-visited-state">The impact of physical activity on cognitive decline in older adults</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				html: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>1</span><strong class="nhsuk-tag nhsuk-tag--white">Submitted</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			],
+			[
+				{
+				header: 'Study name',
+				html: '<p><a href="study-overview-2" class="nhsuk-link--no-visited-state">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>2</span><strong class="nhsuk-tag nhsuk-tag--white">Prepare to recruit</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p><a href="study-overview-2" class="nhsuk-link--no-visited-state">8 actions</a></p>'
+				}
+			],
+			[
+				{
+				header: 'Study name',
+				html: '<p><a href="#" class="nhsuk-link--no-visited-state">The effects of regular exercise on memory and cognitive function</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>3</span><strong class="nhsuk-tag nhsuk-tag--white">Recruiting</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			],
+			[
+				{
+				header: 'Study name',
+				html: '<p><a href="#" class="nhsuk-link--no-visited-state">The effects of sleep quality on cardiovascular health in middle-aged women</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>4</span><strong class="nhsuk-tag nhsuk-tag--white">Not eligible</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			],
+			[
+				{
+				header: 'Study name',
+				html: '<p><a href="#" class="nhsuk-link--no-visited-state">Investigating the relationship between social isolation and depression in adolescents</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>5</span><strong class="nhsuk-tag nhsuk-tag--white">Withdrawn</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			],
+			[
+				{
+				header: 'Study name',
+				html: '<p><a href="#" class="nhsuk-link--no-visited-state">Investigating the effects of nutrition on healthy ageing</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>6</span><strong class="nhsuk-tag nhsuk-tag--white">Ready</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			],
+		[
 
-		{
-		header: 'Study name',
-		html: '<p><a href="#" class="nhsuk-link--no-visited-state">The UK-AIH Cohort</p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>7</span><strong class="nhsuk-tag nhsuk-tag--white">Recruitment ended</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	],
-  [
+				{
+				header: 'Study name',
+				html: '<p><a href="#" class="nhsuk-link--no-visited-state">The UK-AIH Cohort</p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>7</span><strong class="nhsuk-tag nhsuk-tag--white">Recruitment ended</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			],
+		[
 
-		{
-		header: 'Study name',
-		html: '<p><a href="#" class="nhsuk-link--no-visited-state">Impact of prophylactic antibiotics on gut microbiome and resistome</a></p>'
-		},
-		{
-		header: 'Researcher name',
-		text: 'Doe, Jane'
-		},
-		{
-		header: 'Study ID',
-		text: 'BPOR-2419'
-		},
-		{
-		header: 'CPMS ID',
-		text: '12345'
-		},
-		{
-		header: 'Status',
-		html: '<span hidden>8</span><strong class="nhsuk-tag nhsuk-tag--white">On hold</strong>'
-		},
-		{
-		header: 'Actions',
-		html: '<p>No action</a></p>'
-		}
-	]
-  ]
-	}) }}
+				{
+				header: 'Study name',
+				html: '<p><a href="#" class="nhsuk-link--no-visited-state">Impact of prophylactic antibiotics on gut microbiome and resistome</a></p>'
+				},
+				{
+				header: 'Researcher name',
+				text: 'Doe, Jane'
+				},
+				{
+				header: 'Study ID',
+				text: 'BPOR-2419'
+				},
+				{
+				header: 'CPMS ID',
+				text: '12345'
+				},
+				{
+				header: 'Status',
+				html: '<span hidden>8</span><strong class="nhsuk-tag nhsuk-tag--white">On hold</strong>'
+				},
+				{
+				header: 'Actions',
+				html: '<p>No action</a></p>'
+				}
+			]
+		]
+			}) }}
 
-	<p>Showing 8 of 8 result(s)</p>
+			<p>Showing 8 of 8 result(s)</p>
 
+		</div>
 	</div>
 </div>
 {% endblock %}
