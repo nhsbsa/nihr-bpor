@@ -88,6 +88,8 @@
 
 		<hr>
 
+		<form action="/{{folder}}/{{subfolder}}/check-study-feasibility" method="post" novalidate>
+
 		<h2>Date of volunteer registration</h2>
 		<p class="nhsuk-hint">Enter a From and To date to filter volunteers by the date their account was created.</p>
 
@@ -549,12 +551,12 @@
 		<div class="nhsuk-button-group">
 		{{ button({
 		text: "Run feasibility check",
-		type: "button",
 		attributes: {
 			id: "run-feasibility",
 			"data-module": "nhsuk-button"
 		}
 		}) }}
+		
 
 		{{ button({
 		text: "Clear filters",
@@ -566,6 +568,8 @@
 		}
 		}) }}
 		</div>
+
+		</form>
 
 	</div>
 </div>
