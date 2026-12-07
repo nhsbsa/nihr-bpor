@@ -1,6 +1,6 @@
 <!-- USE THE activePage VARIABLE TO SHOW THE SELECTED STATE ON NAVIGATION -->
 
-{% set activePage = "manage-pre-screeners" %}
+{% set activePage = "my-studies" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
@@ -53,6 +53,12 @@
 {% else %}
   {% set ownerName = "Doe, Jane" %}
 {% endif %}
+
+{{ backLink({
+    "href": "javascript:history.go(-1)",
+    "text": "Back",
+    classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
+}) }}
 
 <h1>Manage pre-screeners</h1>
 
