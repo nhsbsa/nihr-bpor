@@ -1420,8 +1420,6 @@ router.post('/have-you-listed-your-study', function (req, res) {
 
 router.post('/check-study-feasibility', function (req, res) {
 
-    console.log('FEASIBILITY ROUTE HIT');
-
     const formData = req.body || {};
 
     // Check whether a value represents an actual answer
@@ -1447,8 +1445,6 @@ router.post('/check-study-feasibility', function (req, res) {
     }
 
     const hasData = Object.values(formData).some(value => hasValue(value));
-
-    console.log('HAS DATA:', hasData);
 
     if (hasData) {
         return res.redirect('check-study-feasibility-yes');
