@@ -41,7 +41,6 @@
 {% block content %}
 
 <div class="nhsuk-grid-row">
-
     <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
       {% include "researcher/v3/partials/side-nav.njk" %}
     </div>
@@ -53,13 +52,11 @@
         <p>We have emailed the admin team to let them know your study is listed on our study search.</p>
 
 		<h2 class="nhsuk-heading-m">What happens next</h2>
-		<p>	
-A member of our admin team will update the study information and complete this section. Before you can recruit volunteers, you must complete any remaining actions for the study.</p>
-
+		<p>A member of our admin team will update the study information and complete this section. Before you can recruit volunteers, you must complete any remaining actions for the study.</p>
 
         {{ button({
-            text: "Back to manage study",
-            href: "#"
+            text: "Back to study overview",
+            href: "study-overview-2"
         }) }}
 	</div>
 </div>

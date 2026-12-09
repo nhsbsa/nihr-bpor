@@ -94,9 +94,24 @@
                     status: {
                         html: studyListingStatus
                     }
+                },
+                {
+                    heading: {
+                        text: "Check required ethics actions are complete",
+                        classes: " nhsuk-link--no-visited-state"
+                    },
+                    href: "#",
+                    status: {
+                        html: tag({
+                            text: "Not started",
+                            classes: "nhsuk-tag--grey"
+                        })
+                    }
                 }
             ]
         }) }}
+
+        
 
         {% if data['studyListed'] == "yes" %}
 
