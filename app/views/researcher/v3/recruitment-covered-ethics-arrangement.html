@@ -19,7 +19,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Is recruitment through the service covered by the study's ethics arrangements?" %}
+{% set pageName = "Does this study's ethics approval cover recruitment through this service?" %}
 
 {% set containerClasses = "nihr-dashboard" %}
 
@@ -56,9 +56,12 @@
 			{{ radios({
 				fieldset: {
 					legend: {
-					heading: "Is recruitment through the service covered by the study's ethics arrangements?",
+					heading: "Does this study's ethics approval cover recruitment through this service?",
 					size: "l"
 					}
+				},
+				hint: {
+					text: "Has your study got approval from the Research Ethics Committe (REC) to identify and invite volunteers through the NIHR volunteer registries, including Be Part of Research."
 				},
 				idPrefix: "recruitment-covered",
 				name: "recruitmentCovered",

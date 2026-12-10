@@ -1413,10 +1413,22 @@ router.post('/have-you-listed-your-study', function (req, res) {
         res.redirect('have-you-listed-your-study');
 
     }
-
 });
 
+// Does this study's ethics approval cover recruitment through this service?
+router.post('/recruitment-covered-ethics-arrangement', function (req, res) {
 
+    let recruitmentCovered = req.session.data['recruitmentCovered'];
+
+    if (recruitmentCovered == "yes") {
+        res.redirect('recruitment-covered-ethics-notified');
+    } else if (recruitmentCovered == "no") {
+        res.redirect('make-amends-study-ethics');
+    } else {
+        // Nothing selected, stay on page
+        res.redirect('recruitment-covered-ethics-arrangement');
+    }
+});
 
 // End Routes
 
