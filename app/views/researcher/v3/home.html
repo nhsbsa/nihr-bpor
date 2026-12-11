@@ -1,14 +1,11 @@
-<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
-
-{% set currentPage = "Home" %}
+<!-- USE THE activePage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
-{% set currentPage = "Home" %}
 {% set activePage = "home" %}
 
 <!-- Extends the layout from /app/views/layout.html -->
-{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+{% extends 'layout-researcher-nihr-logged-in-v3.html' %}
 <!--
   In /app/views/layout.html you can:
     - change the header and footer
@@ -44,7 +41,6 @@
 {% block content %}
 <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-one-quarter hide-on-mobile">
-		{% set activePage = 'home' %}
 		{% include "researcher/v3/partials/side-nav.njk" %}
     </div>
 
@@ -56,30 +52,20 @@
 				{{ card({
 					primary: "true",
 					clickable: "true",
-					href: "so-add-a-study?brand=",
-					heading: 'Add a study',
+					href: "my-studies",
+					heading: 'My studies',
 					headingClasses: "nhsuk-heading-m",
-					description: 'Submit a request to add a new study'
+					description: 'View your list of studies and add new ones'
 				}) }}
 			</li>
 			<li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
 				{{ card({
 					primary: "true",
 					clickable: "true",
-					href: "create-start",
-					heading: 'Create pre-screener',
+					href: "check-study-feasibility",
+					heading: 'Check your study feasibility',
 					headingClasses: "nhsuk-heading-m",
-					description: 'Select inclusion and exclusion criteria for your study'
-				}) }}
-			</li>
-			<li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-				{{ card({
-					primary: "true",
-					clickable: "true",
-					href: "manage-start",
-					heading: 'Manage pre-screeners',
-					headingClasses: "nhsuk-heading-m",
-					description: 'View and manage the status of your pre-screeners'
+					description: "Check whether the registry can meet your study's requirements"
 				}) }}
 			</li>
 		</ul>
