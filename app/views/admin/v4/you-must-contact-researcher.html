@@ -1,0 +1,47 @@
+
+{% set currentPage = "Check that the study is ready to recruit" %}
+
+<!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+
+<!-- Extends the layout from /app/views/layout.html -->
+{% extends 'layout-admin-nihr-logged-in-v3.html' %}
+
+<!--
+  In /app/views/layout.html you can:
+    - change the header and footer
+    - add custom CSS and JavaScript
+-->
+
+{% set pageName = "Has the researcher confirmed they have amended their ethics approval submission?" %}
+
+{% set containerClasses = "nihr-dashboard" %}
+
+{% block beforeContent %}
+
+{{ nhsukPhaseBanner({
+  tag: {
+    text: "Beta"
+  },
+  html: 'This is a new service - your <a target="_blank" href="https://bepartofresearch.nihr.ac.uk/get-in-touch/">feedback<span class="nhsuk-u-visually-hidden"> (opens in a new tab)</span></a> will help us to improve it'
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+	<div class="nhsuk-grid-column-one-quarter hide-on-mobile">
+		{% include "admin/v4/partials/side-nav.njk" %}
+	</div>
+
+    <div class="nhsuk-grid-column-three-quarters">
+        <h1 class="nhsuk-heading-l">You need to contact the researcher to offer offline guidance</h1>
+        <p>Researchers should be offered guidance to complete a modification to their study ethics approval submission. You will need to email them with the HRA guidance document.</p>
+        
+        {{ button({
+            text: "Back to view studies",
+            href: "view-studies"
+        }) }}
+    </div>
+</div>
+{% endblock %}

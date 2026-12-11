@@ -44,6 +44,7 @@
 
         <h1 class="nhsuk-heading-xl">Check study is ready to recruit</h1>
 
+        <!-- Study listing status logic -->
         {% if data['studyListed'] == "yes" %}
 
             {% set studyListingStatus %}
@@ -81,7 +82,39 @@
             {% endset %}
 
         {% endif %}
+        <!-- end study listing status logic -->
 
+        <!-- Ethics confirmation status logic -->
+
+        {% if data['researcherConfirmedEthics'] == "yes" %}
+
+            {% set ethicsConfirmationStatus %}
+                {{ tag({
+                    text: "Completed",
+                    classes: "nhsuk-tag--green"
+                }) }}
+            {% endset %}
+
+        {% elif data['researcherConfirmedEthics'] == "no" %}
+
+            {% set ethicsConfirmationStatus %}
+                {{ tag({
+                    text: "Pending",
+                    classes: "nhsuk-tag--yellow"
+                }) }}
+            {% endset %}
+
+        {% else %}
+
+            {% set ethicsConfirmationStatus %}
+                {{ tag({
+                    text: "Not started",
+                    classes: "nhsuk-tag--grey"
+                }) }}
+            {% endset %}
+
+        {% endif %}
+        <!-- end ethics confirmation status logic -->
 
         {{ taskList({
             items: [
@@ -100,20 +133,15 @@
                         text: "Check ethics actions are complete",
                         classes: " nhsuk-link--no-visited-state"
                     },
-                    href: "#",
+                    href: "has-researcher-confirmed-ethics",
                     status: {
-                        html: tag({
-                            text: "Not started",
-                            classes: "nhsuk-tag--grey"
-                        })
+                        html: ethicsConfirmationStatus
                     }
                 }
             ]
         }) }}
 
-        
-
-        {% if data['studyListed'] == "yes" %}
+        {% if data['studyListed'] == "yes" and data['researcherConfirmedEthics'] == "yes" %}
 
             {{ button({
                 text: "Continue",

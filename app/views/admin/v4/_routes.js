@@ -202,7 +202,7 @@ router.post('/review-study-rejection-reason', function (req, res) {
 
 // Study search listing check
 router.post('/study-search-listing-check', function (req, res) {
-    var studyListed = req.session.data['studyListed'];
+    let studyListed = req.session.data['studyListed'];
 
     if (studyListed === "yes") {
         res.redirect('check-study-ready-to-recruit');
@@ -215,6 +215,36 @@ router.post('/study-search-listing-check', function (req, res) {
     }
 });
 
+
+// Has the researcher confirmed they have amended their ethics approval submission?
+router.post('/has-researcher-confirmed-ethics', function (req, res) {
+    let researcherConfirmedEthics = req.session.data['researcherConfirmedEthics'];
+
+    if (researcherConfirmedEthics === "yes") {
+        res.redirect('check-study-ready-to-recruit');
+    } 
+    else if (researcherConfirmedEthics === "no") {
+        res.redirect('have-you-contacted-researcher');
+    }       
+    else {
+        // Do nothing / show error message as nothing is selected.
+    }
+});
+
+// Have you contacted the researcher to offer offline guidance?
+router.post('/have-you-contacted-researcher', function (req, res) {
+    let haveYouContactedResearcher = req.session.data['haveYouContactedResearcher'];
+
+    if (haveYouContactedResearcher === "yes") {
+        res.redirect('check-study-ready-to-recruit');
+    } 
+    else if (haveYouContactedResearcher === "no") {
+        res.redirect('you-must-contact-researcher');
+    }       
+    else {
+        // Do nothing / show error message as nothing is selected.
+    }
+});
 
 // End Routes
 
