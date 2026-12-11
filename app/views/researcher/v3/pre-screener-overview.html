@@ -1,11 +1,11 @@
-<!-- USE THE currentPage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
+<!-- USE THE activePage VARIABLE TO SHOW THE SELECTED STATE ON MOBILE DEVICES -->
 
-{% set currentPage = "Create pre-screener" %}
+{% set activePage = "my-studies" %}
 
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
 <!-- Extends the layout from /app/views/layout.html -->
-{% extends 'layout-researcher-nihr-logged-in-v2.html' %}
+{% extends 'layout-researcher-nihr-logged-in-v3.html' %}
 <!--
   In /app/views/layout.html you can:
     - change the header and footer
@@ -47,13 +47,13 @@
     {% include "researcher/v3/partials/side-nav.njk" %}
   </div>
 
-    {{ backLink({
-    "href": "javascript:history.go(-1)",
-    "text": "Back",
-    classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
-}) }}
-
   <div class="nhsuk-grid-column-three-quarters">
+
+    {{ backLink({
+        "href": "javascript:history.go(-1)",
+        "text": "Back",
+        classes: "nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-5"
+    }) }}
 
     <span class="nhsuk-caption-xl">Evaluating the role of mindfulness-based stress reduction in managing chronic pain</span>
     <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-2">Pre-screener</h1>

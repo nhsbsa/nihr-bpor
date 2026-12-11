@@ -1416,6 +1416,46 @@ router.post('/have-you-listed-your-study', function (req, res) {
 
 });
 
+// Check study feasibility
+
+router.post('/check-study-feasibility', function (req, res) {
+
+    const formData = req.body || {};
+
+    // Check whether a value represents an actual answer
+    function hasValue(value) {
+
+        if (value === undefined || value === null) {
+            return false;
+        }
+
+        if (typeof value === 'string') {
+            return value.trim() !== '' && value !== '_unchecked';
+        }
+
+        if (Array.isArray(value)) {
+            return value.some(item => hasValue(item));
+        }
+
+        if (typeof value === 'object') {
+            return Object.values(value).some(item => hasValue(item));
+        }
+
+        return true;
+    }
+
+    const hasData = Object.values(formData).some(value => hasValue(value));
+
+    if (hasData) {
+        return res.redirect('check-study-feasibility-yes');
+    } else {
+        return res.redirect('check-study-feasibility-no');
+    }
+
+});
+
+
+
 
 
 // End Routes
