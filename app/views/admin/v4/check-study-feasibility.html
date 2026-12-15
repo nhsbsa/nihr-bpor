@@ -83,7 +83,7 @@
 		{% include "admin/v4/partials/side-nav.njk" %}
 	</div>
 
-	<div class="nhsuk-grid-column-three-quarters" id="feasibility-form">
+	<div class="nhsuk-grid-column-one-half feasibility-tool-content" id="feasibility-form">
 		<h1>Volunteer Criteria Feasibility Tool</h1>
 		<p>Study Feasibility assesses how many volunteers match a study's recruitment criteria, providing a numerical signal of availability which will determine whether the registry can support a study.</p>
 
@@ -546,26 +546,28 @@
 			}) }}
 
 		</div>
+	</div>
 
+	<div class="nhsuk-grid-column-full sticky-sidebar">
 		{% set cardDescriptionHtml %}
 			<p aria-live="polite">
 				<strong>BPoR:</strong> <span id="bpor-count">N/A</span><br />
 				<strong>JDR:</strong> <span id="jdr-count">N/A</span>
 			</p>
 
-			<button class="nhsuk-button nhsuk-u-margin-right-4" data-module="nhsuk-button" type="button" id="run-feasibility">
+			<button class="nhsuk-button nhsuk-button--small" data-module="nhsuk-button" type="button" id="run-feasibility">
 				Run feasibility check
 			</button>
 
-			<button class="nhsuk-button nhsuk-button--secondary" data-module="nhsuk-button" type="button" id="clear-filters">
+			<button class="nhsuk-button nhsuk-button--small nhsuk-button--secondary" data-module="nhsuk-button" type="button" id="clear-filters">
 				Clear filters
 			</button>
 
-			<p><a href="#top" class="nhsuk-link--no-visited-state">Back to top</a></p>
+			<!-- <p><a href="#top" class="nhsuk-link--no-visited-state">Back to top</a></p> -->
 		{% endset %}
 
 		<ul class="nhsuk-grid-row nhsuk-card-group">
-			<li class="nhsuk-grid-column-three-quarters nhsuk-card-group__item">
+			<li class="nhsuk-card-group__item">
 				{{ card({
 					heading: {
 						text: "Volunteers matching criteria:",
@@ -578,7 +580,6 @@
 				}) }}
 			</li>
 		</ul>
-
 	</div>
 </div>
 {% endblock %}
