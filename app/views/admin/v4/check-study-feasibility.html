@@ -53,9 +53,7 @@
 	{ value: "visual", text: "Visual impairment" },
 	{ value: "mobility", text: "Mobility problems" },
 	{ value: "learning", text: "Learning difficulties" },
-	{ value: "communication", text: "Communication problems" },
-	{ divider: "or" },
-	{ value: "none", text: "None", behaviour: "exclusive" }
+	{ value: "communication", text: "Communication problems" }
 ] %}
 
 {% set medicalConditionItems = [
@@ -70,9 +68,7 @@
 	{ value: "depression-anxiety", text: "Depression / Anxiety" },
 	{ value: "other-mental-health", text: "Other mental health issues" },
 	{ value: "tbi", text: "Traumatic brain injury" },
-	{ value: "epilepsy", text: "Epilepsy" },
-	{ divider: "or" },
-	{ value: "none", text: "None", behaviour: "exclusive" }
+	{ value: "epilepsy", text: "Epilepsy" }
 ] %}
 
 <!-- End of reusable data -->
@@ -122,8 +118,62 @@
 		</div>
 
 		<hr>
+		<h2>Volunteer's preffered contact method</h2>
+
+		{{ radios({
+		fieldset: {
+			legend: {
+			heading: "Preferred contact method",
+			size: "s"
+			}
+		},
+		idPrefix: "preferred-contact-method",
+		name: "preferredContactMethod",
+		items: [
+			{
+			value: "email",
+			text: "Email"
+			},
+			{
+			value: "letter",
+			text: "Letter"
+			}
+		]
+		}) }}
+
+		<hr>
 
 		<h2>Location</h2>
+
+		{{ checkboxes({
+		fieldset: {
+			legend: {
+			heading: "Countries",
+			size: "s"
+			}
+		},
+		idPrefix: "countries",
+		name: "countries",
+		items: [
+			{
+			value: "england",
+			text: "England"
+			},
+			{
+			value: "scotland",
+			text: "Scotland"
+			},
+			{
+			value: "wales",
+			text: "Wales"
+			},
+			{
+			value: "northern-ireland",
+			text: "Northern Ireland"
+			}
+		]
+		}) }}
+
 
 		{{ input({
 			id: "postcode-districts",
@@ -223,7 +273,8 @@
 				{ value: "black", text: "Black" },
 				{ value: "mixed", text: "Mixed or multiple ethnic groups" },
 				{ value: "white", text: "White" },
-				{ value: "other", text: "Other ethnic group" }
+				{ value: "other", text: "Other ethnic group" },
+				{ value: "not-answered", text: "Include not answered" }
 			]
 		}) }}
 
@@ -427,6 +478,13 @@
 						fieldset: { legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" } },
 						items: disabilityItems
 					}) }}
+
+					{{ checkboxes({
+						idPrefix: "disabilities-include-not-answered",
+						name: "disabilitiesIncludeNotAnswered",
+						classes: "nhsuk-checkboxes--small",
+						items: notAnsweredItem
+					}) }}
 				</div>
 				<div class="nhsuk-grid-column-one-half">
 					{{ checkboxes({
@@ -434,6 +492,13 @@
 						name: "disabilitiesExclude",
 						fieldset: { legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" } },
 						items: disabilityItems
+					}) }}
+
+					{{ checkboxes({
+						idPrefix: "disabilities-exclude-not-answered",
+						name: "disabilitiesExcludeNotAnswered",
+						classes: "nhsuk-checkboxes--small",
+						items: notAnsweredItem
 					}) }}
 				</div>
 			</div>
@@ -448,6 +513,13 @@
 						fieldset: { legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" } },
 						items: medicalConditionItems
 					}) }}
+
+					{{ checkboxes({
+						idPrefix: "conditions-include-not-answered",
+						name: "conditionsIncludeNotAnswered",
+						classes: "nhsuk-checkboxes--small",
+						items: notAnsweredItem
+					}) }}
 				</div>
 
 				<div class="nhsuk-grid-column-one-half">
@@ -457,21 +529,33 @@
 						fieldset: { legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" } },
 						items: medicalConditionItems
 					}) }}
+
+					{{ checkboxes({
+						idPrefix: "conditions-exclude-not-answered",
+						name: "conditionsExcludeNotAnswered",
+						classes: "nhsuk-checkboxes--small",
+						items: notAnsweredItem
+					}) }}
 				</div>
 			</div>
 
 			{{ checkboxes({
 				idPrefix: "memory-medications",
 				name: "memoryMedications",
-				fieldset: { legend: { text: "Memory medications", classes: "nhsuk-fieldset__legend--s" } },
+				fieldset: { legend: { text: "Memory medications (optional)", classes: "nhsuk-fieldset__legend--s" } },
 				items: [
 					{ value: "donepezil", text: "Donepezil Hydrochloride (Aricept)" },
 					{ value: "rivastigmine", text: "Rivastigmine (Exelon)" },
 					{ value: "memantine", text: "Memantine Hydrochloride (Ebixa)" },
-					{ value: "galantamine", text: "Galantamine (Reminyl)" },
-					{ divider: "or" },
-					{ value: "none", text: "None", behaviour: "exclusive" }
+					{ value: "galantamine", text: "Galantamine (Reminyl)" }
 				]
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "memory-meds-include-not-answered",
+				name: "memoryMedsIncludeNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
 			}) }}
 
 			{% for field in radioFields %}
