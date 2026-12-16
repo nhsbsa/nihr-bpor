@@ -1418,6 +1418,31 @@ router.post('/have-you-listed-your-study', function (req, res) {
 
 // Check study feasibility
 
+router.post('/check-study-feasibility-service', function (req, res) {
+
+    let studyFeasibilityService = req.session.data['studyFeasibilityService'];
+
+    res.redirect('check-study-feasibility-numbers');
+
+});
+
+router.post('/check-study-feasibility-numbers', function (req, res) {
+
+    let studyFeasibilityMinimum = req.session.data['volunteersMinimum'];
+    let studyFeasibilityMaximum = req.session.data['volunteersMaximum'];
+
+    if (studyFeasibilityMinimum && studyFeasibilityMaximum) {
+
+        res.redirect('check-study-feasibility-criteria');
+
+    } else {
+
+        res.redirect('check-study-feasibility-numbers');
+
+    }
+
+});
+
 router.post('/check-study-feasibility', function (req, res) {
 
     const formData = req.body || {};
@@ -1453,10 +1478,6 @@ router.post('/check-study-feasibility', function (req, res) {
     }
 
 });
-
-
-
-
 
 // End Routes
 
