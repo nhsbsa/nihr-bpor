@@ -1465,36 +1465,25 @@ router.post('/check-study-feasibility-numbers', function (req, res) {
 
 router.post('/check-study-feasibility', function (req, res) {
 
-    const formData = req.body || {};
+    // Get the study feasibility minimum and maximum
+    const studyFeasibilityMinimum = Number(req.session.data['volunteersMinimum']);
+    const studyFeasibilityMaximum = Number(req.session.data['volunteersMaximum']);
 
-    // Check whether a value represents an actual answer
-    function hasValue(value) {
+    // Calculate the difference
+    const studyFeasibilityDifference = studyFeasibilityMaximum - studyFeasibilityMinimum;
 
-        if (value === undefined || value === null) {
-            return false;
-        }
+    if (studyFeasibilityDifference >= 1000) {
 
-        if (typeof value === 'string') {
-            return value.trim() !== '' && value !== '_unchecked';
-        }
-
-        if (Array.isArray(value)) {
-            return value.some(item => hasValue(item));
-        }
-
-        if (typeof value === 'object') {
-            return Object.values(value).some(item => hasValue(item));
-        }
-
-        return true;
-    }
-
-    const hasData = Object.values(formData).some(value => hasValue(value));
-
-    if (hasData) {
         return res.redirect('check-study-feasibility-yes');
+
+    } else if (studyFeasibilityDifference >= 500) {
+
+        return res.redirect('check-study-feasibility-maybe');
+
     } else {
+
         return res.redirect('check-study-feasibility-no');
+
     }
 
 });
