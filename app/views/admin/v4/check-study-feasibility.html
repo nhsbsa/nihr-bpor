@@ -83,6 +83,15 @@
 		<h1>Volunteer Criteria Feasibility Tool</h1>
 		<p>Study Feasibility checks how many registered volunteers match a study's recruitment criteria. It provides an estimate of availability to  determine whether the registry can support a study.</p>
 
+		{% set insetTextHtml %}
+			<p>Some questions are optional for volunteers, so they may not have provided all their information.</p>
+			<p>Select 'Include unanswered responses' to include volunteers who have not provided this information.</p>
+		{% endset %}
+
+		{{ insetText({
+			html: insetTextHtml
+		}) }}
+
 		<hr>
 
 		<h2>Date of volunteer registration</h2>
@@ -337,7 +346,7 @@
 
 			{% call fieldset({
 				legend: {
-					text: "Diagnosis date (optional)",
+					text: "Diagnosis date ",
 					classes: "nhsuk-fieldset__legend--s"
 				}
 			}) %}
@@ -466,7 +475,7 @@
 				</div>
 			</div>
 
-			<p class="nhsuk-fieldset__legend--s">Medical conditions (optional)</p>
+			<p class="nhsuk-fieldset__legend--s">Medical conditions </p>
 
 			<div class="nhsuk-grid-row">
 				<div class="nhsuk-grid-column-one-half">
@@ -505,7 +514,7 @@
 			{{ checkboxes({
 				idPrefix: "memory-medications",
 				name: "memoryMedications",
-				fieldset: { legend: { text: "Memory medications (optional)", classes: "nhsuk-fieldset__legend--s" } },
+				fieldset: { legend: { text: "Memory medications ", classes: "nhsuk-fieldset__legend--s" } },
 				items: [
 					{ value: "donepezil", text: "Donepezil Hydrochloride (Aricept)" },
 					{ value: "rivastigmine", text: "Rivastigmine (Exelon)" },
@@ -526,7 +535,7 @@
 					idPrefix: field.id,
 					name: field.name,
 					fieldset: {
-						legend: { text: field.label + " (optional)", classes: "nhsuk-fieldset__legend--s" }
+						legend: { text: field.label, classes: "nhsuk-fieldset__legend--s" }
 					},
 					items: yesNoItems
 				}) }}
@@ -541,7 +550,7 @@
 			{{ checkboxes({
 				idPrefix: "carer-experience",
 				name: "carerExperience",
-				fieldset: { legend: { text: "Carer experience (optional)", classes: "nhsuk-fieldset__legend--s" } },
+				fieldset: { legend: { text: "Carer experience ", classes: "nhsuk-fieldset__legend--s" } },
 				hint: { text: "Select carer experience" },
 				items: [
 					{ value: "current", text: "Current carer/supporter for someone with dementia" },
@@ -554,7 +563,7 @@
 				idPrefix: "care-home",
 				name: "careHome",
 				fieldset: {
-					legend: { text: "Do you live in a care / nursing home? (optional)", classes: "nhsuk-fieldset__legend--s" }
+					legend: { text: "Do you live in a care / nursing home? ", classes: "nhsuk-fieldset__legend--s" }
 				},
 				items: yesNoItems
 			}) }}
@@ -571,7 +580,7 @@
 				name: "carerRelationship",
 				fieldset: {
 					legend: {
-						text: "Relationship with carer (optional)",
+						text: "Relationship with carer ",
 						classes: "nhsuk-fieldset__legend--s"
 					}
 				},
