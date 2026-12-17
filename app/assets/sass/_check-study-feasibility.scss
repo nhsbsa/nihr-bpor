@@ -16,3 +16,44 @@
     margin-right: 24px;
     font-size: 1.1875rem;
 }
+
+.feasibility-tool-content {
+    width: 100%;
+}
+
+.sticky-sidebar {
+    position: static;
+    margin: 0px 32px;
+}
+
+@media (min-width: 769px) {
+    .feasibility-tool-content {
+        max-width: 75%;
+    }
+
+    .sticky-sidebar {
+        margin: 0;
+        margin-left: calc(25% + 16px);
+        max-width: 75%;
+        float: left;
+        padding: 0px 16px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .feasibility-tool-content {
+        max-width: 50%;
+        padding-right: 32px;
+    }
+
+    .sticky-sidebar {
+        position: sticky;
+        top: 32px;
+        max-width: 25%;
+        padding: 0 0 0 16px;
+        margin-left: auto;
+        ul {
+            max-width: 100%;
+        }
+    }
+}
