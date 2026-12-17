@@ -29,7 +29,7 @@
 
 <!-- Reusable data -->
 
-{% set notAnsweredItem = [{ value: "include", text: "Include not answered responses" }] %}
+{% set notAnsweredItem = [{ value: "include", text: "Include unanswered responses" }] %}
 
 {% set yesNoItems = [
 	{ value: "yes", text: "Yes" },
@@ -37,7 +37,7 @@
 	{ value: "not-known", text: "Not known" }
 ] %}
 
-<!-- Radios + "Include not answered responses" fields at the bottom of the form -->
+<!-- Radios + "Include unanswered responses" fields at the bottom of the form -->
 {% set radioFields = [
 	{ id: "apoe4-tested", name: "apoe4Tested", label: "Tested for Alzheimer's risk gene APOE4?" },
 	{ id: "apoe4-positive", name: "apoe4Positive", label: "Positive for Alzheimer's risk gene APOE4?" },
@@ -81,7 +81,7 @@
 
 	<div class="nhsuk-grid-column-one-half feasibility-tool-content" id="feasibility-form">
 		<h1>Volunteer Criteria Feasibility Tool</h1>
-		<p>Study Feasibility assesses how many volunteers match a study's recruitment criteria, providing a numerical signal of availability which will determine whether the registry can support a study.</p>
+		<p>Study Feasibility checks how many registered volunteers match a study's recruitment criteria. It provides an estimate of availability to  determine whether the registry can support a study.</p>
 
 		<hr>
 
