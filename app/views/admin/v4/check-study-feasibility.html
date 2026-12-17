@@ -118,7 +118,7 @@
 		</div>
 
 		<hr>
-		<h2>Volunteer's preffered contact method</h2>
+		<h2>Volunteer's preferred contact method</h2>
 
 		{{ radios({
 		fieldset: {
@@ -273,9 +273,15 @@
 				{ value: "black", text: "Black" },
 				{ value: "mixed", text: "Mixed or multiple ethnic groups" },
 				{ value: "white", text: "White" },
-				{ value: "other", text: "Other ethnic group" },
-				{ value: "not-answered", text: "Include not answered" }
+				{ value: "other", text: "Other ethnic group" }
 			]
+		}) }}
+
+		{{ checkboxes({
+			idPrefix: "ethnic-include-not-answered",
+			name: "ethnicIncludeNotAnswered",
+			classes: "nhsuk-checkboxes--small",
+			items: notAnsweredItem
 		}) }}
 
 		<hr>
@@ -428,38 +434,6 @@
 				classes: "nhsuk-checkboxes--small",
 				items: notAnsweredItem
 			}) }}
-
-			{% set mmseOptions = [{ value: "", text: "" }] %}
-
-			{% for score in range(0, 31) %}
-				{% set mmseOptions = (mmseOptions.push({ value: score, text: score }), mmseOptions) %}
-			{% endfor %}
-
-			{% call fieldset({
-				legend: {
-					text: "MMSE score (optional)",
-					classes: "nhsuk-fieldset__legend--s"
-				}
-			}) %}
-				<div class="nhsbsa-flex-input">
-					{{ select({
-						id: "mmse-from",
-						name: "mmseFrom",
-						formGroup: {
-							classes: "nhsuk-u-margin-right-4"
-						},
-						label: { text: "From" },
-						items: mmseOptions
-					}) }}
-
-					{{ select({
-						id: "mmse-to",
-						name: "mmseTo",
-						label: { text: "To" },
-						items: mmseOptions
-					}) }}
-				</div>
-			{% endcall %}
 
 			{{ checkboxes({
 				idPrefix: "mmse-not-answered",
@@ -625,6 +599,28 @@
 			{{ checkboxes({
 				idPrefix: "carer-relationship-not-answered",
 				name: "carerRelationshipNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+			{{ radios({
+				idPrefix: "contact-about-other-studies",
+				name: "contactAboutOtherStudies",
+				fieldset: {
+					legend: {
+						text: "Can be contacted about other approved research studies which are not dementia related?",
+						classes: "nhsuk-fieldset__legend--s"
+					}
+				},
+				items: [
+					{ value: "yes", text: "Yes" },
+					{ value: "no", text: "No" }
+				]
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "contact-about-other-studies-not-answered",
+				name: "contactAboutOtherStudiesNotAnswered",
 				classes: "nhsuk-checkboxes--small",
 				items: notAnsweredItem
 			}) }}
