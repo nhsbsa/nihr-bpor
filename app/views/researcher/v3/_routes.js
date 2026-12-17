@@ -1418,6 +1418,26 @@ router.post('/have-you-listed-your-study', function (req, res) {
 
 // Check study feasibility
 
+router.post('/my-studies-add', function (req, res) {
+
+    var myStudiesAdd = req.session.data['myStudiesAdd'];
+
+    if (myStudiesAdd == "Yes") {
+
+        res.redirect('so-add-a-study?brand=');
+
+    } else if (myStudiesAdd == "No") {
+
+        res.redirect('check-study-feasibility-service');
+
+    } else {
+
+        res.redirect('my-studies-add');
+
+    }
+
+});
+
 router.post('/check-study-feasibility-service', function (req, res) {
 
     let studyFeasibilityService = req.session.data['studyFeasibilityService'];
