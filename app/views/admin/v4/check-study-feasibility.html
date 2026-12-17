@@ -393,26 +393,22 @@
 				items: notAnsweredItem
 			}) }}
 
-			{{ checkboxes({
-				idPrefix: "diagnoses",
-				name: "diagnoses",
-				fieldset: { legend: { text: "Diagnoses", classes: "nhsuk-fieldset__legend--s" } },
-				hint: { text: "Select all options that are relevant." },
-				items: [
-					{ value: "alzheimers", text: "Alzheimer's disease" },
-					{ value: "vascular", text: "Vascular dementia" },
-					{ value: "mci", text: "Mild cognitive impairment (MCI)" },
-					{ value: "mixed", text: "Mixed dementia" },
-					{ value: "lewy-bodies", text: "Dementia with Lewy bodies" },
-					{ value: "ftd", text: "Frontotemporal dementia (FTD)" },
-					{ value: "alcohol-related", text: "Alcohol-related dementia (including Wernicke-Korsakoff syndrome)" },
-					{ value: "parkinsons", text: "Dementia in Parkinson's disease" },
-					{ value: "huntingtons", text: "Dementia in Huntington's disease" },
-					{ value: "other-dementias", text: "Other dementias" },
-					{ value: "not-specified", text: "I am not aware of a specific diagnosis" },
-					{ value: "no-diagnosis", text: "Show volunteers with no diagnosis of a dementia" }
-				]
+			{{ searchableCheckboxes({
+				label: {
+					text: "Diagnses",
+					size: "s"
+				},
+				classes: "nhsuk-checkboxes--small",
+				hint: {
+					text: "Select all options that are relevant."
+				},
+				id: "diagnoses-search",
+				name: "diagnosesSearch",
+				showAllOptions: true,
+				selectedLabel: "Selected diagnoses",
+				items: data.diagnoses
 			}) }}
+
 
 			{{ checkboxes({
 				idPrefix: "symptoms",
