@@ -26,10 +26,9 @@
 <!-- For adding page content -->
 {% block content %}
 
-
 <!-- Reusable data -->
 
-{% set notAnsweredItem = [{ value: "include", text: "Include not answered responses" }] %}
+{% set notAnsweredItem = [{ value: "include", text: "Include unanswered responses" }] %}
 
 {% set yesNoItems = [
 	{ value: "yes", text: "Yes" },
@@ -37,7 +36,7 @@
 	{ value: "not-known", text: "Not known" }
 ] %}
 
-<!-- Radios + "Include not answered responses" fields at the bottom of the form -->
+<!-- Radios + "Include unanswered responses" fields at the bottom of the form -->
 {% set radioFields = [
 	{ id: "apoe4-tested", name: "apoe4Tested", label: "Tested for Alzheimer's risk gene APOE4?" },
 	{ id: "apoe4-positive", name: "apoe4Positive", label: "Positive for Alzheimer's risk gene APOE4?" },
@@ -53,9 +52,7 @@
 	{ value: "visual", text: "Visual impairment" },
 	{ value: "mobility", text: "Mobility problems" },
 	{ value: "learning", text: "Learning difficulties" },
-	{ value: "communication", text: "Communication problems" },
-	{ divider: "or" },
-	{ value: "none", text: "None", behaviour: "exclusive" }
+	{ value: "communication", text: "Communication problems" }
 ] %}
 
 {% set medicalConditionItems = [
@@ -70,9 +67,7 @@
 	{ value: "depression-anxiety", text: "Depression / Anxiety" },
 	{ value: "other-mental-health", text: "Other mental health issues" },
 	{ value: "tbi", text: "Traumatic brain injury" },
-	{ value: "epilepsy", text: "Epilepsy" },
-	{ divider: "or" },
-	{ value: "none", text: "None", behaviour: "exclusive" }
+	{ value: "epilepsy", text: "Epilepsy" }
 ] %}
 
 <!-- End of reusable data -->
@@ -91,11 +86,17 @@
 		}) }}
 
 		<h1>Volunteer criteria</h1>
-		<p>Provide as much information as possible about your study's eligibility criteria to help us check for suitable volunteers.</p>
+
+		{% set insetTextHtml %}
+			<p>Some questions are optional for volunteers, so they may not have provided all their information.</p>
+			<p>Select 'Include unanswered responses' to include volunteers who have not provided this information.</p>
+		{% endset %}
 
 		{{ insetText({
-		text: "The optional questions are for volunteers, researchers should complete as many fields as possible."
+			html: insetTextHtml
 		}) }}
+
+		<hr>
 
 		<form action="/{{folder}}/{{subfolder}}/check-study-feasibility" method="post" novalidate>
 
@@ -132,8 +133,62 @@
 		</div>
 
 		<hr>
+		<h2>Volunteer's preferred contact method</h2>
+
+		{{ radios({
+		fieldset: {
+			legend: {
+			heading: "Preferred contact method",
+			size: "s"
+			}
+		},
+		idPrefix: "preferred-contact-method",
+		name: "preferredContactMethod",
+		items: [
+			{
+			value: "email",
+			text: "Email"
+			},
+			{
+			value: "letter",
+			text: "Letter"
+			}
+		]
+		}) }}
+
+		<hr>
 
 		<h2>Location</h2>
+
+		{{ checkboxes({
+		fieldset: {
+			legend: {
+			heading: "Countries",
+			size: "s"
+			}
+		},
+		idPrefix: "countries",
+		name: "countries",
+		items: [
+			{
+			value: "england",
+			text: "England"
+			},
+			{
+			value: "scotland",
+			text: "Scotland"
+			},
+			{
+			value: "wales",
+			text: "Wales"
+			},
+			{
+			value: "northern-ireland",
+			text: "Northern Ireland"
+			}
+		]
+		}) }}
+
 
 		{{ input({
 			id: "postcode-districts",
@@ -147,7 +202,7 @@
 			}
 		}) }}
 
-		<p><strong>or</strong></p>
+		<p><strong>OR</strong></p>
 
 		{{ input({
 			id: "full-postcode",
@@ -237,652 +292,376 @@
 			]
 		}) }}
 
-		{% if data['studyFeasibilityService'] == "BPOR" %}
+		{{ checkboxes({
+			idPrefix: "ethnic-include-not-answered",
+			name: "ethnicIncludeNotAnswered",
+			classes: "nhsuk-checkboxes--small",
+			items: notAnsweredItem
+		}) }}
 
-				<hr>
 
-				<div id="bpor-criteria">
+		{% if not data['studyFeasibilityService'] or data['studyFeasibilityService'] == "BPOR" or data['studyFeasibilityService'] not in ["BPOR", "JDR"] %}
 
-					<h2>Be Part of Research (BPoR) health criteria search options</h2>
+		<hr>
 
-					{%- from '_components/multiselect-search/macro.njk' import searchableCheckboxes %}
+		<div id="bpor-criteria">
 
-					{{ searchableCheckboxes({
-						label: {
-							text: "Areas of research volunteers are interested in",
-							size: "s"
+			<h2>BPoR health criteria search options</h2>
+
+			{{ searchableCheckboxes({
+				label: {
+					text: "Areas of research volunteers are interested in",
+					size: "s"
+				},
+				classes: "nhsuk-checkboxes--small",
+				hint: {
+					text: "Leave blank to include all volunteers and those who have not specified any areas of research. Enter one or more areas of research to refine by interests."
+				},
+				id: "research-search",
+				name: "researchSearch",
+				showAllOptions: true,
+				selectedLabel: "Selected research areas",
+				items: data.areas_of_research
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "long-term-conditions",
+				name: "longTermConditions",
+				fieldset: {
+					legend: {
+						text: "Long term conditions or illnesses",
+						classes: "nhsuk-fieldset__legend--s"
+					}
+				},
+				hint: {
+					text: "Do volunteers have long term conditions?"
+				},
+				items: [
+					{ value: "yes", text: "Yes" },
+					{ value: "no", text: "No" },
+					{ value: "prefer-not-to-say", text: "Prefer not to say" }
+				]
+			}) }}
+
+		</div>
+
+		{% endif %}
+
+		{% if not data['studyFeasibilityService'] or data['studyFeasibilityService'] == "JDR" or data['studyFeasibilityService'] not in ["BPOR", "JDR"] %}
+
+		<hr>
+
+		<div id="jdr-criteria">
+
+			<h2>JDR health criteria search options</h2>
+
+			{% call fieldset({
+				legend: {
+					text: "Diagnosis date ",
+					classes: "nhsuk-fieldset__legend--s"
+				}
+			}) %}
+
+			<div class="nhsbsa-flex-input">
+				<p class="nhsuk-u-visually-hidden" id="diagnosis-from-label">From</p>
+
+				{{ dateInput({
+					id: "diagnosis-from",
+					namePrefix: "diagnosisFrom",
+					attributes: {
+						"role": "group",
+						"aria-labelledby": "diagnosis-from-label"
+					},
+					items: [
+						{
+							name: "month",
+							classes: "nhsuk-input--width-2",
+							label: "Month"
 						},
-						classes: "nhsuk-checkboxes--small",
-						hint: {
-							text: "Leave blank to include all volunteers and those who have not specified any areas of research. Enter one or more areas of research to refine by interests."
-						},
-						id: "research-search",
-						name: "researchSearch",
-						showAllOptions: true,
-						selectedLabel: "Selected health and care areas",
-						items: data.areas_of_research
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "long-term-conditions",
-						name: "longTermConditions",
-						fieldset: {
-							legend: {
-								text: "Long-term conditions or illnesses",
-								classes: "nhsuk-fieldset__legend--s"
-							}
-						},
-						hint: {
-							text: "Do volunteers have long-term conditions?"
-						},
-						items: [
-							{ value: "yes", text: "Yes" },
-							{ value: "no", text: "No" },
-							{ value: "prefer-not-to-say", text: "Prefer not to say" }
-						]
-					}) }}
-
-				</div>
-
-		{% elif data['studyFeasibilityService'] == "JDR" %}
-
-				<hr>
-
-				<div id="jdr-criteria">
-
-					<h2>Join Dementia Research (JDR) health criteria search options</h2>
-
-					{% call fieldset({
-						legend: {
-							text: "Diagnosis date (optional)",
-							classes: "nhsuk-fieldset__legend--s"
+						{
+							name: "year",
+							classes: "nhsuk-input--width-4",
+							label: "Year"
 						}
-					}) %}
+					]
+				}) }}
 
-					<div class="nhsbsa-flex-input">
-						<p class="nhsuk-u-visually-hidden" id="diagnosis-from-label">From</p>
+				<span class="nhsbsa-flex-input__separator" aria-hidden="true">
+					To
+				</span>
 
-						{{ dateInput({
-							id: "diagnosis-from",
-							namePrefix: "diagnosisFrom",
-							attributes: {
-								"role": "group",
-								"aria-labelledby": "diagnosis-from-label"
-							},
-							items: [
-								{
-									name: "month",
-									classes: "nhsuk-input--width-2",
-									label: "Month"
-								},
-								{
-									name: "year",
-									classes: "nhsuk-input--width-4",
-									label: "Year"
-								}
-							]
-						}) }}
+				<p class="nhsuk-u-visually-hidden" id="diagnosis-to-label">To</p>
 
-						<span class="nhsbsa-flex-input__separator" aria-hidden="true">
-							To
-						</span>
+				{{ dateInput({
+					id: "diagnosis-to",
+					namePrefix: "diagnosisTo",
+					attributes: {
+						"role": "group",
+						"aria-labelledby": "diagnosis-to-label"
+					},
+					items: [
+						{ name: "month", classes: "nhsuk-input--width-2", label: "Month" },
+						{ name: "year", classes: "nhsuk-input--width-4", label: "Year" }
+					]
+				}) }}
+			</div>
+			{% endcall %}
 
-						<p class="nhsuk-u-visually-hidden" id="diagnosis-to-label">To</p>
-						{{ dateInput({
-							id: "diagnosis-to",
-							namePrefix: "diagnosisTo",
-							attributes: {
-								"role": "group",
-								"aria-labelledby": "diagnosis-to-label"
-							},
-							items: [
-								{ name: "month", classes: "nhsuk-input--width-2", label: "Month" },
-								{ name: "year", classes: "nhsuk-input--width-4", label: "Year" }
-							]
-						}) }}
-					</div>
-					{% endcall %}
+			{{ checkboxes({
+				idPrefix: "diagnosis-date-not-answered",
+				name: "diagnosisDateNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+			{{ searchableCheckboxes({
+				label: {
+					text: "Diagnoses",
+					size: "s"
+				},
+				classes: "nhsuk-checkboxes--small",
+				hint: {
+					text: "Select all options that are relevant."
+				},
+				id: "diagnoses-search",
+				name: "diagnosesSearch",
+				showAllOptions: true,
+				selectedLabel: "Selected diagnoses",
+				items: data.diagnoses
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "symptoms",
+				name: "symptoms",
+				fieldset: {
+					legend: { text: "Symptoms", classes: "nhsuk-fieldset__legend--s" }
+				},
+				items: [
+					{ value: "mild", text: "Mild" },
+					{ value: "moderate", text: "Moderate" },
+					{ value: "severe", text: "Severe" },
+					{ value: "not-known", text: "Not known" }
+				]
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "symptoms-not-answered",
+				name: "symptomsNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+			<p class="nhsuk-fieldset__legend--s">Disabilities (optional)</p>
+
+			<div class="nhsuk-grid-row">
+				<div class="nhsuk-grid-column-one-half">
 
 					{{ checkboxes({
-						idPrefix: "diagnosis-date-not-answered",
-						name: "diagnosisDateNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "diagnoses",
-						name: "diagnoses",
-						fieldset: { legend: { text: "Diagnoses", classes: "nhsuk-fieldset__legend--s" } },
-						hint: { text: "Select all options that are relevant." },
-						items: [
-							{ value: "alzheimers", text: "Alzheimer's disease" },
-							{ value: "vascular", text: "Vascular dementia" },
-							{ value: "mci", text: "Mild cognitive impairment (MCI)" },
-							{ value: "mixed", text: "Mixed dementia" },
-							{ value: "lewy-bodies", text: "Dementia with Lewy bodies" },
-							{ value: "ftd", text: "Frontotemporal dementia (FTD)" },
-							{ value: "alcohol-related", text: "Alcohol-related dementia (including Wernicke-Korsakoff syndrome)" },
-							{ value: "parkinsons", text: "Dementia in Parkinson's disease" },
-							{ value: "huntingtons", text: "Dementia in Huntington's disease" },
-							{ value: "other-dementias", text: "Other dementias" },
-							{ value: "not-specified", text: "I am not aware of a specific diagnosis" },
-							{ value: "no-diagnosis", text: "Show volunteers with no diagnosis of a dementia" }
-						]
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "symptoms",
-						name: "symptoms",
+						idPrefix: "disabilities-include",
+						name: "disabilitiesInclude",
 						fieldset: {
-							legend: { text: "Symptoms", classes: "nhsuk-fieldset__legend--s" }
+							legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" }
 						},
-						items: [
-							{ value: "mild", text: "Mild" },
-							{ value: "moderate", text: "Moderate" },
-							{ value: "severe", text: "Severe" },
-							{ value: "not-known", text: "Not known" }
-						]
+						items: disabilityItems
 					}) }}
 
 					{{ checkboxes({
-						idPrefix: "symptoms-not-answered",
-						name: "symptomsNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					{% set mmseOptions = [{ value: "", text: "" }] %}
-
-					{% for score in range(0, 31) %}
-						{% set mmseOptions = (mmseOptions.push({ value: score, text: score }), mmseOptions) %}
-					{% endfor %}
-
-					{% call fieldset({
-						legend: {
-							text: "Mini–mental state examination (MMSE) score (optional)",
-							classes: "nhsuk-fieldset__legend--s"
-						}
-					}) %}
-						<div class="nhsbsa-flex-input">
-							{{ select({
-								id: "mmse-from",
-								name: "mmseFrom",
-								formGroup: {
-									classes: "nhsuk-u-margin-right-4"
-								},
-								label: { text: "From" },
-								items: mmseOptions
-							}) }}
-
-							{{ select({
-								id: "mmse-to",
-								name: "mmseTo",
-								label: { text: "To" },
-								items: mmseOptions
-							}) }}
-						</div>
-					{% endcall %}
-
-					{{ checkboxes({
-						idPrefix: "mmse-not-answered",
-						name: "mmseNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					<p class="nhsuk-fieldset__legend--s">Disabilities (optional)</p>
-
-					<div class="nhsuk-grid-row">
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "disabilities-include",
-								name: "disabilitiesInclude",
-								fieldset: { legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: disabilityItems
-							}) }}
-						</div>
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "disabilities-exclude",
-								name: "disabilitiesExclude",
-								fieldset: { legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: disabilityItems
-							}) }}
-						</div>
-					</div>
-
-					<p class="nhsuk-fieldset__legend--s">Medical conditions (optional)</p>
-
-					<div class="nhsuk-grid-row">
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "conditions-include",
-								name: "conditionsInclude",
-								fieldset: { legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: medicalConditionItems
-							}) }}
-						</div>
-
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "conditions-exclude",
-								name: "conditionsExclude",
-								fieldset: { legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: medicalConditionItems
-							}) }}
-						</div>
-					</div>
-
-					{{ checkboxes({
-						idPrefix: "memory-medications",
-						name: "memoryMedications",
-						fieldset: { legend: { text: "Memory medications", classes: "nhsuk-fieldset__legend--s" } },
-						items: [
-							{ value: "donepezil", text: "Donepezil Hydrochloride (Aricept)" },
-							{ value: "rivastigmine", text: "Rivastigmine (Exelon)" },
-							{ value: "memantine", text: "Memantine Hydrochloride (Ebixa)" },
-							{ value: "galantamine", text: "Galantamine (Reminyl)" },
-							{ divider: "or" },
-							{ value: "none", text: "None", behaviour: "exclusive" }
-						]
-					}) }}
-
-					{% for field in radioFields %}
-						{{ radios({
-							idPrefix: field.id,
-							name: field.name,
-							fieldset: {
-								legend: { text: field.label + " (optional)", classes: "nhsuk-fieldset__legend--s" }
-							},
-							items: yesNoItems
-						}) }}
-						{{ checkboxes({
-							idPrefix: field.id + "-not-answered",
-							name: field.name + "NotAnswered",
-							classes: "nhsuk-checkboxes--small",
-							items: notAnsweredItem
-						}) }}
-					{% endfor %}
-
-					{{ checkboxes({
-						idPrefix: "carer-experience",
-						name: "carerExperience",
-						fieldset: { legend: { text: "Carer experience (optional)", classes: "nhsuk-fieldset__legend--s" } },
-						hint: { text: "Select carer experience" },
-						items: [
-							{ value: "current", text: "Current carer/supporter for someone with dementia" },
-							{ value: "former", text: "Former carer/supporter for someone with dementia" },
-							{ value: "professional", text: "Professional carer" }
-						]
-					}) }}
-
-					{{ radios({
-						idPrefix: "care-home",
-						name: "careHome",
-						fieldset: {
-							legend: { text: "Do you live in a care / nursing home? (optional)", classes: "nhsuk-fieldset__legend--s" }
-						},
-						items: yesNoItems
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "care-home-not-answered",
-						name: "careHomeNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					{{ radios({
-						idPrefix: "carer-relationship",
-						name: "carerRelationship",
-						fieldset: {
-							legend: {
-								text: "Relationship with carer (optional)",
-								classes: "nhsuk-fieldset__legend--s"
-							}
-						},
-						items: [
-							{ value: "partner", text: "Partner" },
-							{ value: "parent", text: "Parent" },
-							{ value: "child", text: "Child" },
-							{ value: "friend", text: "Friend" },
-							{ value: "carer", text: "Carer, including professional carer" },
-							{ value: "other", text: "Other" }
-						]
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "carer-relationship-not-answered",
-						name: "carerRelationshipNotAnswered",
+						idPrefix: "disabilities-include-not-answered",
+						name: "disabilitiesIncludeNotAnswered",
 						classes: "nhsuk-checkboxes--small",
 						items: notAnsweredItem
 					}) }}
 
 				</div>
 
-
-		{% else %}
-
-				<hr>
-
-				<div id="bpor-criteria">
-
-					<h2>Be Part of Research (BPoR) health criteria search options</h2>
-
-					{%- from '_components/multiselect-search/macro.njk' import searchableCheckboxes %}
-
-					{{ searchableCheckboxes({
-						label: {
-							text: "Areas of research volunteers are interested in",
-							size: "s"
-						},
-						classes: "nhsuk-checkboxes--small",
-						hint: {
-							text: "Leave blank to include all volunteers and those who have not specified any areas of research. Enter one or more areas of research to refine by interests."
-						},
-						id: "research-search",
-						name: "researchSearch",
-						showAllOptions: true,
-						selectedLabel: "Selected health and care areas",
-						items: data.areas_of_research
-					}) }}
+				<div class="nhsuk-grid-column-one-half">
 
 					{{ checkboxes({
-						idPrefix: "long-term-conditions",
-						name: "longTermConditions",
+						idPrefix: "disabilities-exclude",
+						name: "disabilitiesExclude",
 						fieldset: {
-							legend: {
-								text: "Long-term conditions or illnesses",
-								classes: "nhsuk-fieldset__legend--s"
-							}
+							legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" }
 						},
-						hint: {
-							text: "Do volunteers have long-term conditions?"
-						},
-						items: [
-							{ value: "yes", text: "Yes" },
-							{ value: "no", text: "No" },
-							{ value: "prefer-not-to-say", text: "Prefer not to say" }
-						]
-					}) }}
-
-				</div>
-
-        		<hr>
-
-				<div id="jdr-criteria">
-
-					<h2>Join Dementia Research (JDR) health criteria search options</h2>
-
-					{% call fieldset({
-						legend: {
-							text: "Diagnosis date (optional)",
-							classes: "nhsuk-fieldset__legend--s"
-						}
-					}) %}
-
-					<div class="nhsbsa-flex-input">
-						<p class="nhsuk-u-visually-hidden" id="diagnosis-from-label">From</p>
-
-						{{ dateInput({
-							id: "diagnosis-from",
-							namePrefix: "diagnosisFrom",
-							attributes: {
-								"role": "group",
-								"aria-labelledby": "diagnosis-from-label"
-							},
-							items: [
-								{
-									name: "month",
-									classes: "nhsuk-input--width-2",
-									label: "Month"
-								},
-								{
-									name: "year",
-									classes: "nhsuk-input--width-4",
-									label: "Year"
-								}
-							]
-						}) }}
-
-						<span class="nhsbsa-flex-input__separator" aria-hidden="true">
-							To
-						</span>
-
-						<p class="nhsuk-u-visually-hidden" id="diagnosis-to-label">To</p>
-						{{ dateInput({
-							id: "diagnosis-to",
-							namePrefix: "diagnosisTo",
-							attributes: {
-								"role": "group",
-								"aria-labelledby": "diagnosis-to-label"
-							},
-							items: [
-								{ name: "month", classes: "nhsuk-input--width-2", label: "Month" },
-								{ name: "year", classes: "nhsuk-input--width-4", label: "Year" }
-							]
-						}) }}
-					</div>
-					{% endcall %}
-
-					{{ checkboxes({
-						idPrefix: "diagnosis-date-not-answered",
-						name: "diagnosisDateNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
+						items: disabilityItems
 					}) }}
 
 					{{ checkboxes({
-						idPrefix: "diagnoses",
-						name: "diagnoses",
-						fieldset: { legend: { text: "Diagnoses", classes: "nhsuk-fieldset__legend--s" } },
-						hint: { text: "Select all options that are relevant." },
-						items: [
-							{ value: "alzheimers", text: "Alzheimer's disease" },
-							{ value: "vascular", text: "Vascular dementia" },
-							{ value: "mci", text: "Mild cognitive impairment (MCI)" },
-							{ value: "mixed", text: "Mixed dementia" },
-							{ value: "lewy-bodies", text: "Dementia with Lewy bodies" },
-							{ value: "ftd", text: "Frontotemporal dementia (FTD)" },
-							{ value: "alcohol-related", text: "Alcohol-related dementia (including Wernicke-Korsakoff syndrome)" },
-							{ value: "parkinsons", text: "Dementia in Parkinson's disease" },
-							{ value: "huntingtons", text: "Dementia in Huntington's disease" },
-							{ value: "other-dementias", text: "Other dementias" },
-							{ value: "not-specified", text: "I am not aware of a specific diagnosis" },
-							{ value: "no-diagnosis", text: "Show volunteers with no diagnosis of a dementia" }
-						]
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "symptoms",
-						name: "symptoms",
-						fieldset: {
-							legend: { text: "Symptoms", classes: "nhsuk-fieldset__legend--s" }
-						},
-						items: [
-							{ value: "mild", text: "Mild" },
-							{ value: "moderate", text: "Moderate" },
-							{ value: "severe", text: "Severe" },
-							{ value: "not-known", text: "Not known" }
-						]
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "symptoms-not-answered",
-						name: "symptomsNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					{% set mmseOptions = [{ value: "", text: "" }] %}
-
-					{% for score in range(0, 31) %}
-						{% set mmseOptions = (mmseOptions.push({ value: score, text: score }), mmseOptions) %}
-					{% endfor %}
-
-					{% call fieldset({
-						legend: {
-							text: "Mini–mental state examination (MMSE) score (optional)",
-							classes: "nhsuk-fieldset__legend--s"
-						}
-					}) %}
-						<div class="nhsbsa-flex-input">
-							{{ select({
-								id: "mmse-from",
-								name: "mmseFrom",
-								formGroup: {
-									classes: "nhsuk-u-margin-right-4"
-								},
-								label: { text: "From" },
-								items: mmseOptions
-							}) }}
-
-							{{ select({
-								id: "mmse-to",
-								name: "mmseTo",
-								label: { text: "To" },
-								items: mmseOptions
-							}) }}
-						</div>
-					{% endcall %}
-
-					{{ checkboxes({
-						idPrefix: "mmse-not-answered",
-						name: "mmseNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					<p class="nhsuk-fieldset__legend--s">Disabilities (optional)</p>
-
-					<div class="nhsuk-grid-row">
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "disabilities-include",
-								name: "disabilitiesInclude",
-								fieldset: { legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: disabilityItems
-							}) }}
-						</div>
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "disabilities-exclude",
-								name: "disabilitiesExclude",
-								fieldset: { legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: disabilityItems
-							}) }}
-						</div>
-					</div>
-
-					<p class="nhsuk-fieldset__legend--s">Medical conditions (optional)</p>
-
-					<div class="nhsuk-grid-row">
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "conditions-include",
-								name: "conditionsInclude",
-								fieldset: { legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: medicalConditionItems
-							}) }}
-						</div>
-
-						<div class="nhsuk-grid-column-one-half">
-							{{ checkboxes({
-								idPrefix: "conditions-exclude",
-								name: "conditionsExclude",
-								fieldset: { legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" } },
-								items: medicalConditionItems
-							}) }}
-						</div>
-					</div>
-
-					{{ checkboxes({
-						idPrefix: "memory-medications",
-						name: "memoryMedications",
-						fieldset: { legend: { text: "Memory medications", classes: "nhsuk-fieldset__legend--s" } },
-						items: [
-							{ value: "donepezil", text: "Donepezil Hydrochloride (Aricept)" },
-							{ value: "rivastigmine", text: "Rivastigmine (Exelon)" },
-							{ value: "memantine", text: "Memantine Hydrochloride (Ebixa)" },
-							{ value: "galantamine", text: "Galantamine (Reminyl)" },
-							{ divider: "or" },
-							{ value: "none", text: "None", behaviour: "exclusive" }
-						]
-					}) }}
-
-					{% for field in radioFields %}
-						{{ radios({
-							idPrefix: field.id,
-							name: field.name,
-							fieldset: {
-								legend: { text: field.label + " (optional)", classes: "nhsuk-fieldset__legend--s" }
-							},
-							items: yesNoItems
-						}) }}
-						{{ checkboxes({
-							idPrefix: field.id + "-not-answered",
-							name: field.name + "NotAnswered",
-							classes: "nhsuk-checkboxes--small",
-							items: notAnsweredItem
-						}) }}
-					{% endfor %}
-
-					{{ checkboxes({
-						idPrefix: "carer-experience",
-						name: "carerExperience",
-						fieldset: { legend: { text: "Carer experience (optional)", classes: "nhsuk-fieldset__legend--s" } },
-						hint: { text: "Select carer experience" },
-						items: [
-							{ value: "current", text: "Current carer/supporter for someone with dementia" },
-							{ value: "former", text: "Former carer/supporter for someone with dementia" },
-							{ value: "professional", text: "Professional carer" }
-						]
-					}) }}
-
-					{{ radios({
-						idPrefix: "care-home",
-						name: "careHome",
-						fieldset: {
-							legend: { text: "Do you live in a care / nursing home? (optional)", classes: "nhsuk-fieldset__legend--s" }
-						},
-						items: yesNoItems
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "care-home-not-answered",
-						name: "careHomeNotAnswered",
-						classes: "nhsuk-checkboxes--small",
-						items: notAnsweredItem
-					}) }}
-
-					{{ radios({
-						idPrefix: "carer-relationship",
-						name: "carerRelationship",
-						fieldset: {
-							legend: {
-								text: "Relationship with carer (optional)",
-								classes: "nhsuk-fieldset__legend--s"
-							}
-						},
-						items: [
-							{ value: "partner", text: "Partner" },
-							{ value: "parent", text: "Parent" },
-							{ value: "child", text: "Child" },
-							{ value: "friend", text: "Friend" },
-							{ value: "carer", text: "Carer, including professional carer" },
-							{ value: "other", text: "Other" }
-						]
-					}) }}
-
-					{{ checkboxes({
-						idPrefix: "carer-relationship-not-answered",
-						name: "carerRelationshipNotAnswered",
+						idPrefix: "disabilities-exclude-not-answered",
+						name: "disabilitiesExcludeNotAnswered",
 						classes: "nhsuk-checkboxes--small",
 						items: notAnsweredItem
 					}) }}
 
 				</div>
+			</div>
+
+			<p class="nhsuk-fieldset__legend--s">Medical conditions</p>
+
+			<div class="nhsuk-grid-row">
+				<div class="nhsuk-grid-column-one-half">
+
+					{{ checkboxes({
+						idPrefix: "conditions-include",
+						name: "conditionsInclude",
+						fieldset: {
+							legend: { text: "Inclusions", classes: "nhsuk-fieldset__legend--s" }
+						},
+						items: medicalConditionItems
+					}) }}
+
+					{{ checkboxes({
+						idPrefix: "conditions-include-not-answered",
+						name: "conditionsIncludeNotAnswered",
+						classes: "nhsuk-checkboxes--small",
+						items: notAnsweredItem
+					}) }}
+
+				</div>
+
+				<div class="nhsuk-grid-column-one-half">
+
+					{{ checkboxes({
+						idPrefix: "conditions-exclude",
+						name: "conditionsExclude",
+						fieldset: {
+							legend: { text: "Exclusions", classes: "nhsuk-fieldset__legend--s" }
+						},
+						items: medicalConditionItems
+					}) }}
+
+					{{ checkboxes({
+						idPrefix: "conditions-exclude-not-answered",
+						name: "conditionsExcludeNotAnswered",
+						classes: "nhsuk-checkboxes--small",
+						items: notAnsweredItem
+					}) }}
+
+				</div>
+			</div>
+
+			{{ checkboxes({
+				idPrefix: "memory-medications",
+				name: "memoryMedications",
+				fieldset: {
+					legend: { text: "Memory medications ", classes: "nhsuk-fieldset__legend--s" }
+				},
+				items: [
+					{ value: "donepezil", text: "Donepezil Hydrochloride (Aricept)" },
+					{ value: "rivastigmine", text: "Rivastigmine (Exelon)" },
+					{ value: "memantine", text: "Memantine Hydrochloride (Ebixa)" },
+					{ value: "galantamine", text: "Galantamine (Reminyl)" }
+				]
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "memory-meds-include-not-answered",
+				name: "memoryMedsIncludeNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+			{% for field in radioFields %}
+
+				{{ radios({
+					idPrefix: field.id,
+					name: field.name,
+					fieldset: {
+						legend: { text: field.label, classes: "nhsuk-fieldset__legend--s" }
+					},
+					items: yesNoItems
+				}) }}
+
+				{{ checkboxes({
+					idPrefix: field.id + "-not-answered",
+					name: field.name + "NotAnswered",
+					classes: "nhsuk-checkboxes--small",
+					items: notAnsweredItem
+				}) }}
+
+			{% endfor %}
+
+			{{ checkboxes({
+				idPrefix: "carer-experience",
+				name: "carerExperience",
+				fieldset: {
+					legend: { text: "Carer experience ", classes: "nhsuk-fieldset__legend--s" }
+				},
+				hint: { text: "Select carer experience" },
+				items: [
+					{ value: "current", text: "Current carer/supporter for someone with dementia" },
+					{ value: "former", text: "Former carer/supporter for someone with dementia" },
+					{ value: "professional", text: "Professional carer" }
+				]
+			}) }}
+
+			{{ radios({
+				idPrefix: "care-home",
+				name: "careHome",
+				fieldset: {
+					legend: {
+						text: "Do you live in a care / nursing home? ",
+						classes: "nhsuk-fieldset__legend--s"
+					}
+				},
+				items: yesNoItems
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "care-home-not-answered",
+				name: "careHomeNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+			{{ radios({
+				idPrefix: "carer-relationship",
+				name: "carerRelationship",
+				fieldset: {
+					legend: {
+						text: "Relationship with carer ",
+						classes: "nhsuk-fieldset__legend--s"
+					}
+				},
+				items: [
+					{ value: "partner", text: "Partner" },
+					{ value: "parent", text: "Parent" },
+					{ value: "child", text: "Child" },
+					{ value: "friend", text: "Friend" },
+					{ value: "carer", text: "Carer, including professional carer" },
+					{ value: "other", text: "Other" }
+				]
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "carer-relationship-not-answered",
+				name: "carerRelationshipNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+			{{ radios({
+				idPrefix: "contact-about-other-studies",
+				name: "contactAboutOtherStudies",
+				fieldset: {
+					legend: {
+						text: "Can be contacted about other approved research studies which are not dementia related?",
+						classes: "nhsuk-fieldset__legend--s"
+					}
+				},
+				items: [
+					{ value: "yes", text: "Yes" },
+					{ value: "no", text: "No" }
+				]
+			}) }}
+
+			{{ checkboxes({
+				idPrefix: "contact-about-other-studies-not-answered",
+				name: "contactAboutOtherStudiesNotAnswered",
+				classes: "nhsuk-checkboxes--small",
+				items: notAnsweredItem
+			}) }}
+
+		</div>
 
 		{% endif %}
 
