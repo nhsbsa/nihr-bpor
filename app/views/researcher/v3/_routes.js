@@ -1418,45 +1418,75 @@ router.post('/have-you-listed-your-study', function (req, res) {
 
 // Check study feasibility
 
-router.post('/check-study-feasibility', function (req, res) {
+router.post('/my-studies-add', function (req, res) {
 
-    const formData = req.body || {};
+    var myStudiesAdd = req.session.data['myStudiesAdd'];
 
-    // Check whether a value represents an actual answer
-    function hasValue(value) {
+    if (myStudiesAdd == "Yes") {
 
-        if (value === undefined || value === null) {
-            return false;
-        }
+        res.redirect('so-add-a-study?brand=');
 
-        if (typeof value === 'string') {
-            return value.trim() !== '' && value !== '_unchecked';
-        }
+    } else if (myStudiesAdd == "No") {
 
-        if (Array.isArray(value)) {
-            return value.some(item => hasValue(item));
-        }
+        res.redirect('check-study-feasibility-service');
 
-        if (typeof value === 'object') {
-            return Object.values(value).some(item => hasValue(item));
-        }
-
-        return true;
-    }
-
-    const hasData = Object.values(formData).some(value => hasValue(value));
-
-    if (hasData) {
-        return res.redirect('check-study-feasibility-yes');
     } else {
-        return res.redirect('check-study-feasibility-no');
+
+        res.redirect('my-studies-add');
+
     }
 
 });
 
+router.post('/check-study-feasibility-service', function (req, res) {
 
+    let studyFeasibilityService = req.session.data['studyFeasibilityService'];
 
+    res.redirect('check-study-feasibility-numbers');
 
+});
+
+router.post('/check-study-feasibility-numbers', function (req, res) {
+
+    let studyFeasibilityMinimum = req.session.data['volunteersMinimum'];
+    let studyFeasibilityMaximum = req.session.data['volunteersMaximum'];
+
+    if (studyFeasibilityMinimum && studyFeasibilityMaximum) {
+
+        res.redirect('check-study-feasibility-criteria');
+
+    } else {
+
+        res.redirect('check-study-feasibility-numbers');
+
+    }
+
+});
+
+router.post('/check-study-feasibility', function (req, res) {
+
+    // Get the study feasibility minimum and maximum
+    const studyFeasibilityMinimum = Number(req.session.data['volunteersMinimum']);
+    const studyFeasibilityMaximum = Number(req.session.data['volunteersMaximum']);
+
+    // Calculate the difference
+    const studyFeasibilityDifference = studyFeasibilityMaximum - studyFeasibilityMinimum;
+
+    if (studyFeasibilityDifference >= 1000) {
+
+        return res.redirect('check-study-feasibility-yes');
+
+    } else if (studyFeasibilityDifference >= 500) {
+
+        return res.redirect('check-study-feasibility-maybe');
+
+    } else {
+
+        return res.redirect('check-study-feasibility-no');
+
+    }
+
+});
 
 // End Routes
 
